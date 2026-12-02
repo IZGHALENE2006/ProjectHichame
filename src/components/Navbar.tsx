@@ -19,7 +19,7 @@ function Navbar() {
         menuButton.current?.focus()
       }
     }
-    const desktop = window.matchMedia('(min-width: 761px)')
+    const desktop = window.matchMedia('(min-width: 1024px)')
     const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false) }
     document.addEventListener('pointerdown', closeOutside)
     document.addEventListener('keydown', closeOnEscape)
@@ -70,6 +70,11 @@ function Navbar() {
           <li>
             <NavLink className="navbar__link" to="/services" onClick={() => setMenuOpen(false)}>
               Nos services
+            </NavLink>
+          </li>
+          <li>
+            <NavLink className="navbar__link" to="/experiences" onClick={() => setMenuOpen(false)}>
+              Nos expériences
             </NavLink>
           </li>
           <li>

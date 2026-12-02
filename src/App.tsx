@@ -10,6 +10,7 @@ import ServiceCivil from './components/serviceCivil'
 import './App.css'
 import Recrutement from './components/Recrutement'
 import Contact from './components/Contact'
+import NousExp from './components/NousExp'
 
 function App() {
   const { pathname, hash, key } = useLocation()
@@ -22,6 +23,7 @@ function App() {
       '/services/civil': 'Génie civil',
       '/recrutement': 'Recrutement',
       '/contact': 'Contact',
+      '/experiences': 'Nos expériences',
     }
     document.title = `${titles[pathname] ?? 'Accueil'} | H&A Ingénieure`
   }, [pathname])
@@ -54,6 +56,7 @@ function App() {
           <Route path="/services/civil" element={<ServiceCivil />} />
           <Route path="/recrutement" element={<Recrutement />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/experiences" element={<NousExp />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

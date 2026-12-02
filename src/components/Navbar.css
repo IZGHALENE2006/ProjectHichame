@@ -109,7 +109,7 @@
   content: '';
 }
 
-@media (min-width: 761px) and (max-width: 1000px) {
+@media (min-width: 1024px) and (max-width: 1200px) {
   .navbar {
     width: calc(100% - 64px);
     gap: 20px;
@@ -137,7 +137,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1023px) {
   .navbar {
     width: calc(100% - 32px);
     min-height: 76px;
