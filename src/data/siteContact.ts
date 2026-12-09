@@ -7,13 +7,14 @@ export const siteContact = {
   // Exemple de format : 212 suivi des 9 chiffres, sans le 0 national.
   // Laisser vide jusqu’à l’ajout du vrai numéro.
   whatsappNumber: '',
-  email: 'contact@example.com',
+  email: 'ha.ingenieurs@gmail.com',
   phones: [
-    { label: 'Fixe', number: '+212 5 XX XX XX XX' },
-    { label: 'Mobile', number: '+212 6 XX XX XX XX' },
+  
+    { label: 'Mobile', number: '+212 6 42 41 05 83' },
+    { label: 'Mobile', number: '+212 6 99 21 37 64' },
   ],
-  address: 'Adresse du bureau\nVille, Maroc',
-  openingHours: 'Lun–Ven : 08h30–18h00\nSam : 08h00–13h00',
+  address: ' AV TARIQ IBN ZIAD , IMM N, APPT. 1, TEMARA',
+  openingHours: 'Lun–Ven : 08h00–17h30',
   socials: {
     linkedin: '',
     whatsapp: '',

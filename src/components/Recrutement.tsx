@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import ServiceIcon from './ServiceIcon'
 
 const MAX_SIZE = 5 * 1024 * 1024
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyQGeG8bNJrXV_bzyQFkWWyXF9HNvt36qCQ85qmBzHKYSG3FrcRySiWFJsV220oPbEhAA/exec'
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6_F3sxMQQxS58__Ehczs7CLZFbiA3XjLWF9TH8fV69-B00JnyD-WEifSnbQkCUh7Keg/exec'
 const ALLOWED = [
   'application/pdf',
   'application/msword',

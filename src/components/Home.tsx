@@ -114,12 +114,13 @@ function Home() {
       gsap.utils.toArray<HTMLElement>('.home-card-reveal', cardGrid.current).forEach((card, index) => {
         gsap.from(card, {
           opacity: 0,
-          y: 36,
-          duration: 0.7,
+          y: 48,
+          scale: 0.98,
+          duration: 0.85,
           delay: context.conditions?.desktop ? index * 0.12 : 0,
-          ease: 'power2.out',
+          ease: 'power3.out',
           clearProps: 'opacity,transform',
-          scrollTrigger: { trigger: card, start: 'top 90%', once: true },
+          scrollTrigger: { trigger: card, start: 'top 88%', once: true },
         })
       })
     }, cardGrid)
@@ -185,7 +186,7 @@ function Home() {
 
           <div ref={cardGrid} className="home-cards">
             {cards.map((card, index) => (
-              <div className="`home-card-reveal`" key={card.title}>
+              <div className="home-card-reveal" key={card.title}>
                 <article className="home-card">
                   <div className="home-card__top">
                     <span className="home-card__icon">
