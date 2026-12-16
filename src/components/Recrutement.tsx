@@ -229,14 +229,8 @@ function Recrutement() {
                 </div>
               </section>
             ) : (
-              <form onSubmit={handleSubmit} aria-labelledby="application-title" aria-busy={isLoading} className="p-5 sm:p-8 xl:p-9">
-                <div className="mb-7 flex items-start gap-4 border-b border-slate-100 pb-6">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-[#edf4fc] text-[#10518c]"><ServiceIcon name="briefcase" /></span>
-                  <div>
-                    <h2 id="application-title" className="text-[23px] leading-tight font-semibold tracking-tight text-slate-900">Votre candidature</h2>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-500">Les champs marqués d’un <span className="font-semibold text-[#10518c]">*</span> sont obligatoires.</p>
-                  </div>
-                </div>
+              <form onSubmit={handleSubmit} aria-label="Formulaire de candidature" aria-busy={isLoading} className="p-5 sm:p-8 xl:p-9">
+                <p className="mb-6 text-xs leading-relaxed text-slate-500">Les champs marqués d’un <span className="font-semibold text-[#10518c]">*</span> sont obligatoires.</p>
 
                 <fieldset disabled={isLoading} className="min-w-0">
                   <legend className="sr-only">Informations de candidature</legend>
@@ -316,6 +310,11 @@ function Recrutement() {
                     <p id="cv-help" className="mt-2.5 text-[11px] leading-relaxed text-slate-500">PDF, DOC ou DOCX · 5 Mo maximum · Un seul fichier</p>
                     {fileError && <p id="cv-error" role="alert" className="mt-2 text-xs leading-relaxed text-red-700">{fileError}</p>}
                   </div>
+
+                  <label htmlFor="application-privacy" className="mt-6 flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3.5 focus-within:border-[#10518c] focus-within:ring-4 focus-within:ring-blue-100/70">
+                    <input id="application-privacy" name="privacyAcknowledgement" type="checkbox" required className="mt-1 size-4 shrink-0 cursor-pointer accent-[#10518c] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#10518c] disabled:cursor-wait" />
+                    <span className="text-xs leading-[1.8] text-slate-600">Vos données servent uniquement à étudier votre candidature, conformément à la loi n° 09‑08 relative à la protection des données personnelles. <span aria-hidden="true" className="font-semibold text-[#10518c]">*</span></span>
+                  </label>
 
                   {submitError && (
                     <div role="alert" className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-700">{submitError}</div>

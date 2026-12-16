@@ -124,19 +124,16 @@ function Navbar() {
               <ul ref={servicesMenu} id="navbar-services-menu" className="navbar__submenu" aria-label="Nos services">
                 <li>
                   <NavLink className="navbar__submenu-link" to="/services/civil" onClick={closeNavigation}>
-                    <span className="navbar__submenu-icon"><ServiceIcon name="building" /></span>
                     Génie civil
                   </NavLink>
                 </li>
                 <li>
                   <NavLink className="navbar__submenu-link" to="/services/electrique" onClick={closeNavigation}>
-                    <span className="navbar__submenu-icon"><ServiceIcon name="bolt" /></span>
                     Génie électrique
                   </NavLink>
                 </li>
                 <li>
                   <span className="navbar__submenu-link navbar__submenu-link--disabled" aria-disabled="true">
-                    <span className="navbar__submenu-icon"><ServiceIcon name="layers" /></span>
                     Test1 <span className="navbar__soon">Bientôt</span>
                   </span>
                 </li>
