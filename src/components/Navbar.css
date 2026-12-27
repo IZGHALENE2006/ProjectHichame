@@ -5,18 +5,18 @@
   background: #fff;
   border-top: 3px solid var(--color-blue);
   border-bottom: 1px solid #e5eaf0;
-  box-shadow: 0 4px 24px rgb(13 24 40 / 3%);
+  box-shadow: 0 2px 12px rgb(13 24 40 / 3%);
 }
 
 .navbar {
   position: relative;
-  width: min(100% - 96px, 1240px);
+  width: min(100% - 96px, var(--content-width));
   min-height: 84px;
   margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 28px;
 }
 
 .navbar__brand {
@@ -61,7 +61,7 @@
   display: block;
   margin-top: 3px;
   color: #6b7280;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
 }
 
@@ -88,7 +88,7 @@
   color: var(--color-ink);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.005em;
   text-decoration: none;
   transition: color 160ms ease;
 }
@@ -195,7 +195,7 @@
   padding: 9px 10px;
   border-radius: 5px;
   color: #263b50;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
   text-decoration: none;
@@ -347,7 +347,7 @@ a.navbar__submenu-link:hover,
     display: flex;
     padding: 10px 12px;
     border-radius: 6px;
-    font-size: 14px;
+    font-size: 15px;
     white-space: nowrap;
   }
 
@@ -386,7 +386,7 @@ a.navbar__submenu-link:hover,
   .navbar__submenu-link {
     gap: 8px;
     padding-inline: 8px;
-    font-size: 12px;
+    font-size: 14px;
   }
 }
 

@@ -10,7 +10,30 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.wrangler
 *.local
+
+# Local secrets
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# Local SEO reports and audit artifacts
+/SEO-*-NOTES.md
+/performance/
+screenshots/
+captures/
+*.patch
+*.zip
+
+# Temporary files
+*.tmp
+*.temp
+/tmp/
+/temp/
 
 # Editor directories and files
 .vscode/*

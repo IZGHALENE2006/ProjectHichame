@@ -2,11 +2,10 @@
 // isPlaceholder à false pour activer les liens email et téléphone.
 // Les icônes sociales deviennent des liens dès qu’une URL est renseignée.
 export const siteContact = {
-  isPlaceholder: true,
+  isPlaceholder: false,
   // Numéro WhatsApp du formulaire Contact, avec indicatif international.
-  // Exemple de format : 212 suivi des 9 chiffres, sans le 0 national.
-  // Laisser vide jusqu’à l’ajout du vrai numéro.
-  whatsappNumber: '',
+  // Format international : 212 suivi des 9 chiffres, sans le 0 national.
+  whatsappNumber: '212642410583',
   email: 'ha.ingenieurs@gmail.com',
   phones: [
   

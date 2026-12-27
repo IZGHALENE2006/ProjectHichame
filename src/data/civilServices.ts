@@ -25,10 +25,10 @@ export type CivilService = {
 export const civilServices: CivilService[] = [
   {
     id: 'structures', number: '01', navTitle: 'Structures', subtitle: 'Stabilité & durabilité', icon: 'building',
-    title: 'Statique et génie des structures',
+    title: 'Calcul de structure et plans de béton armé',
     introduction: [
-      'Nous accompagnons nos clients à chaque étape de leurs projets de construction et de transformation, en proposant des études structurelles complètes, des calculs de dimensionnement et des solutions techniques adaptées aux exigences de chaque ouvrage.',
-      'Notre expertise couvre les structures en béton armé, en acier et en bois, avec une attention particulière portée à la sécurité, à la stabilité, à la durabilité et à l’optimisation des solutions constructives.',
+      'Avant d’ajouter un étage à un bâtiment, l’étude de surélévation permet de vérifier si la structure existante peut supporter les charges supplémentaires et d’identifier les éventuels renforcements nécessaires.',
+      'Pour une construction neuve ou une extension, nous réalisons le calcul de structure en béton armé et dimensionnons également les éléments porteurs en acier ou en bois. Nous préparons les plans de coffrage et de ferraillage ainsi que les plans d’exécution adaptés à chaque ouvrage.',
     ],
     prestations: [
       { title: 'Études et calculs de structures', description: 'Analyse statique, dimensionnement et vérification de la stabilité des ouvrages.' },
@@ -51,10 +51,10 @@ export const civilServices: CivilService[] = [
   },
   {
     id: 'thermique', number: '02', navTitle: 'Thermique', subtitle: 'Confort & énergie', icon: 'thermometer',
-    title: 'Isolation thermique, conseil et efficacité énergétique',
+    title: 'Étude thermique et isolation du bâtiment',
     introduction: [
-      'Nous accompagnons nos clients dans l’amélioration de la performance énergétique de leurs bâtiments à travers des études thermiques, des conseils techniques et des solutions d’isolation adaptées aux conditions climatiques locales et aux spécificités architecturales de chaque bâtiment.',
-      'Notre objectif est de concevoir des bâtiments économes en énergie, confortables en toute saison et respectueux de l’environnement.',
+      'L’étude thermique permet d’identifier les transferts de chaleur à travers l’enveloppe du bâtiment et de repérer les zones à isoler en priorité pour améliorer le confort intérieur.',
+      'Nous comparons les solutions d’isolation thermique des murs, des planchers et de la toiture selon le climat local et l’usage du bâtiment, afin de limiter les besoins en chauffage et en climatisation.',
     ],
     prestations: [
       { title: 'Études thermiques et énergétiques', description: 'Analyse du comportement thermique des bâtiments et évaluation de leurs performances énergétiques.' },
@@ -80,9 +80,9 @@ export const civilServices: CivilService[] = [
   },
   {
     id: 'acoustique', number: '03', navTitle: 'Acoustique', subtitle: 'Sérénité & bien-être', icon: 'sound',
-    title: 'Isolation phonique et acoustique',
+    title: 'Étude acoustique et isolation phonique',
     introduction: [
-      'Nous proposons des solutions techniques adaptées pour améliorer le confort acoustique des bâtiments, réduire les nuisances sonores et garantir un environnement intérieur agréable, conformément aux exigences réglementaires et aux normes applicables au Maroc.',
+      'Nous étudions la transmission des bruits aériens et des bruits d’impact entre les espaces du bâtiment. Cette analyse permet de proposer une isolation phonique adaptée aux murs, aux sols et aux plafonds, ainsi que des solutions de correction acoustique pour améliorer le confort sonore.',
     ],
     prestations: [
       { title: 'Études acoustiques', description: 'Analyse et évaluation des performances acoustiques des bâtiments et identification des sources de nuisances sonores.' },

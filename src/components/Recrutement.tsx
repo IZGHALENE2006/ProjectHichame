@@ -3,6 +3,7 @@ import type { ChangeEvent, FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import ServiceIcon from './ServiceIcon'
+import OptimizedImage from './OptimizedImage'
 
 const MAX_SIZE = 5 * 1024 * 1024
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6_F3sxMQQxS58__Ehczs7CLZFbiA3XjLWF9TH8fV69-B00JnyD-WEifSnbQkCUh7Keg/exec'
@@ -25,8 +26,8 @@ const emptyApplication: ApplicationInfo = {
   Nom_complet: '', email: '', tel: '', Domaine: '', recherche: '', presentation: '',
 }
 
-const fieldClass = 'block min-h-12 w-full rounded-lg border border-slate-200 bg-[#f8fafc] px-3.5 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#10518c] focus:bg-white focus:ring-4 focus:ring-blue-100/70 disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none'
-const labelClass = 'mb-2 block text-[13px] font-medium text-slate-700'
+const fieldClass = 'block min-h-12 w-full rounded-lg border border-slate-300 bg-[#f8fafc] px-3.5 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-[#10518c] focus:bg-white focus:ring-4 focus:ring-blue-100/70 disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none sm:text-sm'
+const labelClass = 'mb-2 block text-sm font-semibold text-slate-700'
 const primaryButtonClass = 'inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-lg bg-[#10518c] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#0b3e6b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10518c] disabled:cursor-wait disabled:opacity-70 motion-reduce:transition-none'
 const steps = [
   { title: 'Présentez votre parcours', description: 'Quelques informations sur vous et un CV à jour.' },
@@ -172,7 +173,7 @@ function Recrutement() {
   }
 
   return (
-    <section className="min-h-[calc(100svh-108px)] bg-[#f5f7fa] pt-6 pb-12 sm:pt-7 sm:pb-20" aria-labelledby="recruitment-title">
+    <section className="min-h-[calc(100svh-108px)] bg-[#f5f7fa] pt-10 pb-12 sm:pt-14 sm:pb-20" aria-labelledby="recruitment-title">
       <div className="mx-auto w-full max-w-[1336px] px-5 sm:px-8 lg:px-12">
 
 
@@ -180,16 +181,16 @@ function Recrutement() {
           <div className="min-w-0">
             <p className="mb-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.16em] text-[#10518c] uppercase before:h-px before:w-7 before:bg-current">Carrières · Candidature spontanée</p>
             <h1 id="recruitment-title" className="text-[38px] leading-[1.12] font-semibold tracking-[-0.045em] text-[#15191f] sm:text-5xl xl:text-[54px]">
-              Rejoignez<br /><span className="text-[#10518c]">notre équipe.</span>
+              Rejoindre notre<br /> <span className="text-[#10518c]">bureau d’études</span>
             </h1>
             <p className="mt-6 max-w-xl text-[15px] leading-[1.9] text-slate-600">
-              Ingénieurs, techniciens, spécialistes qualité ou stagiaires :
-              envoyez-nous une candidature spontanée. Nous étudions chaque dossier
-              et revenons vers vous lorsqu’un poste correspond à votre profil.
+              Vous cherchez un stage ou un emploi en génie civil, en génie électrique ou
+              en contrôle qualité ? Envoyez-nous votre CV. Nous vous recontactons si
+              un poste correspond à votre profil.
             </p>
 
             <figure className="relative mt-8 hidden overflow-hidden rounded-xl bg-[#0b1828] lg:block">
-              <img src="/photoAccueil.jpeg" alt="Une équipe d’ingénieurs réunie autour des plans d’un chantier" width="960" height="640" className="aspect-[1.65] w-full object-cover" />
+              <OptimizedImage src="/photoAccueil.jpeg" alt="Une équipe d’ingénieurs réunie autour des plans d’un chantier" width="960" height="640" sizes="(min-width: 1336px) 510px, 45vw" loading="lazy" className="aspect-[1.65] w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#081a2c]/95 via-transparent to-transparent" />
               <figcaption className="absolute inset-x-0 bottom-0 p-6">
                 <p className="text-sm font-semibold tracking-wide text-white">H&A Ingénieure</p>
@@ -198,7 +199,7 @@ function Recrutement() {
             </figure>
 
             <div className="mt-8 hidden border-t border-slate-200 pt-7 lg:block">
-              <h2 className="mb-6 text-[11px] font-semibold tracking-[0.12em] text-slate-500 uppercase">Votre candidature, simplement</h2>
+              <h2 className="mb-6 text-[11px] font-semibold tracking-[0.12em] text-slate-500 uppercase">Les étapes du recrutement</h2>
               <ol className="space-y-6">
                 {steps.map((step, index) => (
                   <li key={step.title} className="flex gap-4">
@@ -229,8 +230,9 @@ function Recrutement() {
                 </div>
               </section>
             ) : (
-              <form onSubmit={handleSubmit} aria-label="Formulaire de candidature" aria-busy={isLoading} className="p-5 sm:p-8 xl:p-9">
-                <p className="mb-6 text-xs leading-relaxed text-slate-500">Les champs marqués d’un <span className="font-semibold text-[#10518c]">*</span> sont obligatoires.</p>
+              <form onSubmit={handleSubmit} aria-labelledby="application-title" aria-busy={isLoading} className="p-5 sm:p-8 xl:p-9">
+                <h2 id="application-title" className="sr-only">Candidature spontanée</h2>
+                <p className="mb-6 text-sm leading-relaxed text-slate-600">Les champs marqués d’un <span className="font-semibold text-[#10518c]">*</span> sont obligatoires.</p>
 
                 <fieldset disabled={isLoading} className="min-w-0">
                   <legend className="sr-only">Informations de candidature</legend>
@@ -244,7 +246,7 @@ function Recrutement() {
                       <input id="email" name="email" type="email" autoComplete="email" required placeholder="vous@exemple.com" className={fieldClass} value={application.email} onChange={(event) => setApplication({ ...application, email: event.target.value })} />
                     </div>
                     <div className="min-w-0">
-                      <label htmlFor="phone" className={labelClass}>Téléphone <span className="ml-1 text-[10px] font-normal text-slate-400">(facultatif)</span></label>
+                      <label htmlFor="phone" className={labelClass}>Téléphone <span className="ml-1 text-xs font-normal text-slate-600">(facultatif)</span></label>
                       <input id="phone" name="tel" type="tel" autoComplete="tel" placeholder="+212 6 00 00 00 00" className={fieldClass} value={application.tel} onChange={(event) => setApplication({ ...application, tel: event.target.value })} />
                     </div>
                   </div>
@@ -270,7 +272,7 @@ function Recrutement() {
                       </div>
                     </div>
                     <div className="mt-5">
-                      <label htmlFor="presentation" className={labelClass}>Présentation <span className="ml-1 text-[10px] font-normal text-slate-400">(facultatif)</span></label>
+                      <label htmlFor="presentation" className={labelClass}>Présentation <span className="ml-1 text-xs font-normal text-slate-600">(facultatif)</span></label>
                       <textarea id="presentation" name="presentation" rows={4} placeholder="Votre parcours, vos compétences et ce qui vous motive à nous rejoindre…" className={`${fieldClass} min-h-28 resize-y leading-relaxed`} value={application.presentation} onChange={(event) => setApplication({ ...application, presentation: event.target.value })} />
                     </div>
                   </div>
@@ -294,26 +296,26 @@ function Recrutement() {
                           <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-white text-[#10518c]"><ServiceIcon name="document" /></span>
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-semibold text-slate-800" title={cv.name}>{cv.name}</p>
-                            <p className="mt-1 text-[11px] text-slate-500">{formatFileSize(cv.size)} · CV sélectionné</p>
-                            <button type="button" onClick={() => fileInput.current?.click()} className="mt-1 min-h-8 cursor-pointer rounded text-xs font-medium text-[#10518c] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10518c]">Changer de fichier</button>
+                            <p className="mt-1 text-xs text-slate-600">{formatFileSize(cv.size)} · CV sélectionné</p>
+                            <button type="button" onClick={() => fileInput.current?.click()} className="mt-1 min-h-11 cursor-pointer rounded text-sm font-medium text-[#10518c] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10518c]">Changer de fichier</button>
                           </div>
                           <button type="button" onClick={removeCv} aria-label="Retirer le CV sélectionné" className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-500 hover:bg-white hover:text-red-600 focus-visible:outline-2 focus-visible:outline-[#10518c] [--icon-size:16px]"><ServiceIcon name="close" /></button>
                         </div>
                       ) : (
                         <label htmlFor="cv" className={`flex flex-col items-center px-4 py-7 text-center ${isLoading ? 'cursor-wait' : 'cursor-pointer'}`}>
                           <span className="mb-3 flex size-11 items-center justify-center rounded-full border border-[#dbe6f2] bg-white text-[#10518c]"><ServiceIcon name="upload" /></span>
-                          <span className="text-[13px] font-semibold text-slate-700">{isDragging ? 'Déposez votre CV ici' : 'Glissez votre CV ici'} <span className="text-[#10518c]">*</span></span>
-                          <span className="mt-1 text-xs leading-relaxed text-slate-500">ou <span className="font-medium text-[#10518c] underline decoration-blue-200 underline-offset-4">parcourez vos fichiers</span></span>
+                          <span className="text-sm font-semibold text-slate-700"><span className="sm:hidden">Choisir mon CV</span><span className="hidden sm:inline">{isDragging ? 'Déposez votre CV ici' : 'Glissez votre CV ici'}</span> <span className="text-[#10518c]">*</span></span>
+                          <span className="mt-1 text-sm leading-relaxed text-slate-600"><span className="hidden sm:inline">ou </span><span className="font-medium text-[#10518c] underline decoration-blue-200 underline-offset-4">parcourez vos fichiers</span></span>
                         </label>
                       )}
                     </div>
-                    <p id="cv-help" className="mt-2.5 text-[11px] leading-relaxed text-slate-500">PDF, DOC ou DOCX · 5 Mo maximum · Un seul fichier</p>
+                    <p id="cv-help" className="mt-2.5 text-xs leading-relaxed text-slate-600">PDF, DOC ou DOCX · 5 Mo maximum · Un seul fichier</p>
                     {fileError && <p id="cv-error" role="alert" className="mt-2 text-xs leading-relaxed text-red-700">{fileError}</p>}
                   </div>
 
                   <label htmlFor="application-privacy" className="mt-6 flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3.5 focus-within:border-[#10518c] focus-within:ring-4 focus-within:ring-blue-100/70">
                     <input id="application-privacy" name="privacyAcknowledgement" type="checkbox" required className="mt-1 size-4 shrink-0 cursor-pointer accent-[#10518c] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#10518c] disabled:cursor-wait" />
-                    <span className="text-xs leading-[1.8] text-slate-600">Vos données servent uniquement à étudier votre candidature, conformément à la loi n° 09‑08 relative à la protection des données personnelles. <span aria-hidden="true" className="font-semibold text-[#10518c]">*</span></span>
+                    <span className="text-sm leading-relaxed text-slate-700">Vos données servent uniquement à étudier votre candidature, conformément à la loi n° 09‑08 relative à la protection des données personnelles. <span aria-hidden="true" className="font-semibold text-[#10518c]">*</span></span>
                   </label>
 
                   {submitError && (

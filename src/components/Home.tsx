@@ -1,9 +1,12 @@
 ﻿import './Home.css'
 
 import { useLayoutEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { experienceProjects } from '../data/experienceProjects'
 import ServiceIcon from './ServiceIcon'
+import OptimizedImage from './OptimizedImage'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -12,7 +15,7 @@ const cards = [
     icon: 'drafting',
     title: 'Le bureau d’études',
     description:
-      'H&A INGÉNIEURE est un bureau d’études d’ingénierie en bâtiment et génie civil. Notre équipe d’ingénieurs et de projeteurs intervient dans les domaines suivants :',
+      'Chez H&A Ingénieure, nos ingénieurs et projeteurs réalisent les études et les plans nécessaires à vos travaux.',
     items: [
       'Béton armé',
       'Charpente métallique',
@@ -22,9 +25,9 @@ const cards = [
   },
   {
     icon: 'building',
-    title: 'Domaines d’activités',
+    title: 'Types de bâtiments',
     description:
-      'Nous réalisons pour le compte de nos clients publics ou privés les études d’ingénierie pour les types d’ouvrages suivants :',
+      'Nous étudions les constructions neuves et les transformations de bâtiments existants.',
     items: [
       'Habitations individuelles ou groupements d’habitations',
       'Immeubles de logements',
@@ -37,11 +40,11 @@ const cards = [
     icon: 'users',
     title: 'Nos clients',
     description:
-      'Nous accompagnons les acteurs publics et privés dans leurs projets de construction :',
+      'Nous travaillons avec les particuliers, les entreprises et les maîtres d’ouvrage publics, de la conception au suivi des travaux.',
     items: [
       'Particuliers',
       'Entreprises',
-      'Fonds d’investissements privés',
+      'Fonds d’investissement privés',
       'Maîtres d’ouvrage publics',
       'Agences d’architecture et bureaux d’études',
     ],
@@ -51,7 +54,9 @@ const cards = [
 function Home() {
   const cardGrid = useRef<HTMLDivElement>(null)
   const hero = useRef<HTMLElement>(null)
+  const projectSection = useRef<HTMLElement>(null)
   const specialtyText = useRef<HTMLSpanElement>(null)
+  const featuredProject = experienceProjects[0]
 
   useLayoutEffect(() => {
     const section = hero.current
@@ -127,10 +132,25 @@ function Home() {
     return () => media.revert()
   }, [])
 
+  useLayoutEffect(() => {
+    if (!projectSection.current) return
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.utils.toArray<HTMLElement>('.home-project__copy, .home-project__image', projectSection.current).forEach((element) => {
+        gsap.from(element, {
+          y: 24, opacity: 0.65, duration: 0.8, ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: { trigger: element, start: 'top 94%', once: true },
+        })
+      })
+    }, projectSection)
+    return () => media.revert()
+  }, [])
+
   return (
     <>
       <section ref={hero} className="home-hero" aria-labelledby="home-title">
-        <img
+        <OptimizedImage
           className="home-hero__photo"
           src="/photoAccueil.jpeg"
           alt="Équipe d’ingénieurs examinant les plans d’un projet sur un chantier"
@@ -152,16 +172,25 @@ function Home() {
             </span>
           </p>
           <h1 id="home-title">
-            L’ingénierie au service<br />
-            <span className="home-hero__accent-mask"><span className="home-hero__accent">de vos projets.</span></span>
+            Bureau d’études<br />{' '}
+            <span className="home-hero__accent-mask"><span className="home-hero__accent">en génie civil et électrique</span></span>
           </h1>
-          <p className="home-hero__description">
-            Conception, études, suivi et conseil.<br />
-            Votre bureau d’études en bâtiment et génie civil.
+          <p className="home-hero__description text-pretty">
+            L’ingénierie au service de vos projets.<br />
+            Bureau d’études techniques basé à Témara : études de structure et plans électriques au Maroc.
           </p>
-          <a className="home-hero__link" href="#presentation">
-            Découvrir notre bureau
-            <ServiceIcon name="arrow-down" />
+          <div className="home-hero__actions">
+            <Link className="home-hero__link home-hero__link--primary" to="/services">
+              Découvrir nos services
+              <ServiceIcon name="arrow-right" />
+            </Link>
+            <Link className="home-hero__link" to="/contact">
+              Parler de votre projet
+              <ServiceIcon name="arrow-right" />
+            </Link>
+          </div>
+          <a className="home-hero__discover" href="#presentation">
+            Découvrir notre bureau <ServiceIcon name="arrow-down" />
           </a>
         </div>
 
@@ -181,7 +210,7 @@ function Home() {
         <div className="home-container">
           <div className="home-section-heading">
             <p className="home-eyebrow">H&A Ingénieure</p>
-            <h2 id="presentation-title">Une expertise au plus près de vos projets.</h2>
+            <h2 id="presentation-title">Nos domaines d’intervention</h2>
           </div>
 
           <div ref={cardGrid} className="home-cards">
@@ -212,6 +241,36 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {featuredProject && (
+        <section ref={projectSection} className="home-project" aria-labelledby="home-project-title">
+          <div className="home-container home-project__layout">
+            <div className="home-project__copy">
+              <p className="home-eyebrow">Nos expériences</p>
+              <h2 id="home-project-title">{featuredProject.title}</h2>
+              <p className="home-project__description">{featuredProject.description}</p>
+              <dl className="home-project__facts">
+                <div><dt>Puissance</dt><dd>{featuredProject.power}</dd></div>
+                <div><dt>Projet</dt><dd>{featuredProject.building}</dd></div>
+              </dl>
+              <Link className="home-project__link" to={`/experiences#${featuredProject.id}`}>
+                Découvrir cette étude <ServiceIcon name="arrow-right" />
+              </Link>
+            </div>
+            <div className="home-project__image">
+              <OptimizedImage
+                src={featuredProject.images[0].src}
+                alt={featuredProject.images[0].alt}
+                width={featuredProject.images[0].width}
+                height={featuredProject.images[0].height}
+                sizes="(min-width: 1336px) 734px, (min-width: 1024px) 60vw, calc(100vw - 40px)"
+                loading="lazy"
+              />
+              <p>Installation photovoltaïque · Étude structurelle</p>
+            </div>
+          </div>
+        </section>
+      )}
     </>
   )
 }

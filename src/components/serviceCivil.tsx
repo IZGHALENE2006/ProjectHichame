@@ -6,6 +6,8 @@ import { civilServices } from '../data/civilServices'
 import type { CivilService } from '../data/civilServices'
 import StructureCarousel from './StructureCarousel'
 import ServiceIcon from './ServiceIcon'
+import OptimizedImage from './OptimizedImage'
+import './Services.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -18,7 +20,7 @@ function ServiceSection({ service }: { service: CivilService }) {
     <section
       id={service.id}
       aria-labelledby={`${service.id}-title`}
-      className={`scroll-mt-52 border-b border-slate-200/70 py-12 sm:scroll-mt-56 sm:py-16 lg:py-20 ${service.id === 'thermique' ? 'bg-[#f5f7fb]' : 'bg-white'}`}
+      className={`scroll-mt-32 border-b border-slate-200/70 py-12 sm:py-16 lg:py-20 ${service.id === 'thermique' ? 'bg-[#f5f7fb]' : 'bg-white'}`}
     >
       <div className={containerClass}>
         <header data-civil-reveal className="mb-8 max-w-4xl sm:mb-11">
@@ -26,7 +28,7 @@ function ServiceSection({ service }: { service: CivilService }) {
           <h2 id={`${service.id}-title`} className="max-w-3xl text-[28px] leading-[1.2] font-semibold tracking-[-0.035em] text-[#15191f] sm:text-4xl">
             {service.title}
           </h2>
-          <div className="mt-5 space-y-3 text-sm leading-[1.9] text-slate-600 sm:text-[15px]">
+          <div className="mt-5 space-y-3 text-[15px] leading-[1.8] text-slate-600 sm:text-base">
             {service.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </header>
@@ -40,7 +42,7 @@ function ServiceSection({ service }: { service: CivilService }) {
                   {service.subtitle}
                 </div>
                 <div className={`flex items-center justify-center overflow-hidden bg-[#edf0f4] ${service.id === 'thermique' ? 'h-[380px] sm:h-[460px]' : 'aspect-[3/2]'}`}>
-                  <img src={service.image.src} alt={service.image.alt} loading="lazy" className="h-full w-full object-contain" />
+                  <OptimizedImage src={service.image.src} alt={service.image.alt} sizes="(min-width: 1024px) 50vw, calc(100vw - 40px)" loading="lazy" className="h-full w-full object-contain" />
                 </div>
                 <figcaption className="flex items-center gap-4 border-t border-slate-100 p-5">
                   <span className={symbolClass}><ServiceIcon name={service.icon} /></span>
@@ -63,8 +65,8 @@ function ServiceSection({ service }: { service: CivilService }) {
                 <li key={item.title} className="flex gap-3 py-4">
                   <span className="mt-1 shrink-0 text-[#10518c] [--icon-size:16px]"><ServiceIcon name="check" /></span>
                   <div>
-                    <h4 className="text-sm leading-relaxed font-semibold text-slate-800">{item.title}</h4>
-                    <p className="mt-1 text-[13px] leading-[1.8] text-slate-600">{item.description}</p>
+                    <h4 className="text-base leading-relaxed font-semibold text-slate-800">{item.title}</h4>
+                    <p className="mt-1 text-[15px] leading-[1.75] text-slate-600">{item.description}</p>
                   </div>
                 </li>
               ))}
@@ -83,7 +85,7 @@ function ServiceSection({ service }: { service: CivilService }) {
             <span className="mb-3 inline-flex text-[#10518c]"><ServiceIcon name="shield" /></span>
             <h3 className="text-lg font-semibold tracking-tight text-slate-900">{service.commitment.title}</h3>
           </div>
-          <div className="space-y-3 text-[13px] leading-[1.9] text-slate-600 sm:text-sm">
+          <div className="space-y-3 text-[15px] leading-[1.8] text-slate-600">
             {service.commitment.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             {service.commitment.ambition && (
               <p className="border-t border-[#d3dfed] pt-4 text-[#163e64]">
@@ -124,17 +126,23 @@ function ServiceCivil() {
         <div className={containerClass}>
     
           <div className="pt-9 sm:pt-12">
-            <p data-civil-intro className="mb-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.17em] text-[#9acbfa] uppercase before:h-px before:w-7 before:bg-current">Études & ingénierie du bâtiment</p>
-            <h1 data-civil-intro className="text-[42px] leading-[1.1] font-semibold tracking-[-0.045em] sm:text-6xl">Génie <span className="text-[#8dc8ff]">civil.</span></h1>
+            <p data-civil-intro className="mb-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.17em] text-[#9acbfa] uppercase before:h-px before:w-7 before:bg-current">Structures et isolation du bâtiment</p>
+            <h1 data-civil-intro className="text-[42px] leading-[1.1] font-semibold tracking-[-0.045em] sm:text-6xl">Études de <span className="text-[#8dc8ff]">génie civil</span></h1>
             <p data-civil-intro className="mt-6 max-w-2xl text-[15px] leading-[1.9] text-[#b9c9db] sm:text-base">
-              Des structures sûres, des bâtiments économes et des espaces confortables.
-              Trois expertises complémentaires, une approche globale de votre projet.
+              Pour construire, agrandir ou rénover un bâtiment au Maroc, notre bureau d’études
+              en génie civil étudie sa structure et son isolation thermique et acoustique.
             </p>
           </div>
         </div>
       </header>
 
-
+      <nav className="electrical-navigation civil-navigation" aria-label="Domaines du génie civil">
+        <div className="services-container electrical-navigation__links">
+          {civilServices.map((service) => (
+            <a key={service.id} href={`#${service.id}`}>{service.navTitle}</a>
+          ))}
+        </div>
+      </nav>
 
       {civilServices.map((service) => <ServiceSection key={service.id} service={service} />)}
 

@@ -4,10 +4,11 @@ import { gsap } from 'gsap'
 import { siteContact } from '../data/siteContact'
 import { createWhatsAppUrl } from '../utils/contactWhatsApp'
 import ServiceIcon from './ServiceIcon'
+import OptimizedImage from './OptimizedImage'
 
 const containerClass = 'mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12'
-const labelClass = 'mb-2 block text-[13px] font-semibold text-slate-700'
-const fieldClass = 'block min-h-12 w-full min-w-0 rounded-lg border border-slate-200 bg-[#f8fafc] px-3.5 py-3 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#10518c] focus:bg-white focus:ring-4 focus:ring-blue-100/60 motion-reduce:transition-none sm:text-sm'
+const labelClass = 'mb-2 block text-sm font-semibold text-slate-700'
+const fieldClass = 'block min-h-12 w-full min-w-0 rounded-lg border border-slate-300 bg-[#f8fafc] px-3.5 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-[#10518c] focus:bg-white focus:ring-4 focus:ring-blue-100/60 motion-reduce:transition-none sm:text-sm'
 const iconClass = 'flex size-11 shrink-0 items-center justify-center rounded-xl border [--icon-size:22px]'
 const contactLinkClass = 'rounded-sm break-all text-[15px] leading-7 text-slate-600 transition-colors hover:text-[#10518c] hover:underline underline-offset-4 motion-reduce:transition-none'
 const services = ['Génie civil & structures', 'Génie électrique', 'Isolation thermique', 'Isolation phonique & acoustique', 'Autre demande']
@@ -18,7 +19,8 @@ function Contact() {
   const [message, setMessage] = useState('')
   const [notice, setNotice] = useState('')
   const [whatsappUrl, setWhatsappUrl] = useState('')
-  const whatsappAvailable = Boolean(createWhatsAppUrl(siteContact.whatsappNumber, ''))
+  const whatsappConversationUrl = createWhatsAppUrl(siteContact.whatsappNumber, '')
+  const whatsappAvailable = Boolean(whatsappConversationUrl)
 
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
@@ -72,26 +74,26 @@ function Contact() {
   return (
     <div ref={page} className="bg-white">
       <section aria-labelledby="contact-title" className="relative isolate overflow-hidden bg-[#0b1828] text-white">
-        <img src="/photoAccueil.jpeg" alt="" width="960" height="640" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_46%]" />
+        <OptimizedImage src="/photoAccueil.jpeg" alt="" width="960" height="640" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_46%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,rgba(6,19,34,0.93),rgba(16,81,140,0.78),rgba(6,26,44,0.65))]" />
         <div className={`${containerClass} py-14 text-center sm:py-20 lg:py-[88px]`}>
           <p data-contact-reveal className="mb-4 flex items-center justify-center gap-3 text-[10px] font-semibold tracking-[0.18em] text-[#aed8ff] uppercase before:h-px before:w-7 before:bg-current after:h-px after:w-7 after:bg-current">Contact · H&A Ingénieure</p>
-          <h1 data-contact-reveal id="contact-title" className="text-[38px] leading-[1.12] font-semibold tracking-[-0.045em] sm:text-[54px] lg:text-[60px]">Parlons de <span className="text-[#a7d5ff]">votre projet.</span></h1>
-          <p data-contact-reveal className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#dfebf5] sm:text-base">Une étude, un conseil, un projet à concrétiser.<br className="hidden sm:block" /> Notre équipe est à votre écoute.</p>
+          <h1 data-contact-reveal id="contact-title" className="text-[38px] leading-[1.12] font-semibold tracking-[-0.045em] sm:text-[54px] lg:text-[60px]">Parlez-nous de <span className="text-[#a7d5ff]">votre projet.</span></h1>
+          <p data-contact-reveal className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#dfebf5] sm:text-base">Notre bureau d’études basé à Témara accompagne les particuliers et les entreprises au Maroc dans leurs projets de génie civil et électrique.</p>
         </div>
       </section>
 
       <section aria-labelledby="contact-heading" className="py-12 sm:py-16 lg:py-20">
         <div className={containerClass}>
           <div data-contact-reveal className="mx-auto mb-10 max-w-2xl text-center lg:mb-14">
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.16em] text-[#10518c] uppercase">Faisons connaissance</p>
-            <h2 id="contact-heading" className="text-[27px] leading-tight font-semibold tracking-[-0.035em] text-[#15191f] sm:text-[34px]">Votre projet commence par un échange.</h2>
+            <p className="mb-3 text-[10px] font-semibold tracking-[0.16em] text-[#10518c] uppercase">Contact et devis</p>
+            <h2 id="contact-heading" className="text-[27px] leading-tight font-semibold tracking-[-0.035em] text-[#15191f] sm:text-[34px]">Préparer votre demande de devis</h2>
           </div>
 
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 xl:gap-20">
             <aside data-contact-reveal aria-labelledby="contact-details-title" className="min-w-0 lg:pt-3">
-              <h3 id="contact-details-title" className="text-2xl font-semibold tracking-tight text-[#15191f]">Restons en contact.</h3>
-              <p className="mt-4 max-w-md text-sm leading-[1.9] text-slate-600">Décrivez-nous vos besoins en génie civil, en électricité ou en performance du bâtiment. Nous échangerons sur les prochaines étapes de votre projet.</p>
+              <h3 id="contact-details-title" className="text-2xl font-semibold tracking-tight text-[#15191f]">Coordonnées du bureau</h3>
+              <p className="mt-4 max-w-md text-sm leading-[1.9] text-slate-600">Précisez la ville du projet, le type de bâtiment et les travaux envisagés. Ces informations nous aident à identifier les études nécessaires.</p>
 
               <address className="mt-8 space-y-6 not-italic">
                 <div className="flex items-start gap-4">
@@ -106,9 +108,9 @@ function Contact() {
                   <div className="min-w-0">
                     <p className="mb-1 text-sm font-semibold text-slate-800">Appelez-nous</p>
                     {siteContact.phones.map((phone) => (
-                      <div key={phone.label} className="flex flex-wrap items-baseline gap-x-2">
+                      <div key={phone.number} className="flex flex-wrap items-baseline gap-x-2">
                         {siteContact.isPlaceholder ? <span className="text-[15px] leading-7 text-slate-600">{phone.number}</span> : <a href={`tel:${phone.number.replace(/[^\d+]/g, '')}`} className={contactLinkClass}>{phone.number}</a>}
-                        <span className="text-[11px] text-slate-500">{phone.label}</span>
+                        <span className="text-xs text-slate-600">{phone.label}</span>
                       </div>
                     ))}
                   </div>
@@ -145,11 +147,16 @@ function Contact() {
                   <p className="mb-2 text-[10px] font-semibold tracking-[0.14em] text-[#10518c] uppercase">Votre demande</p>
                   <h3 id="contact-form-title" className="text-2xl font-semibold tracking-tight text-[#15191f]">Comment pouvons-nous vous aider ?</h3>
                 </div>
-                <span className={`${iconClass} hidden border-[#bce9cd] bg-[#eefbf3] text-[#128c4a] sm:flex`}><ServiceIcon name="whatsapp" /></span>
+                <a href={whatsappConversationUrl ?? undefined} target="_blank" rel="noopener noreferrer" aria-label="Contacter H&A Ingénieure sur WhatsApp" className={`${iconClass} hidden border-[#bce9cd] bg-[#eefbf3] text-[#128c4a] sm:flex`}><ServiceIcon name="whatsapp" /></a>
               </div>
-              <p id="contact-form-help" className="mt-3 text-xs leading-6 text-slate-500">Les champs marqués d’un <span className="text-[#10518c]">*</span> sont obligatoires.</p>
+              <p id="contact-form-help" className="mt-3 text-sm leading-6 text-slate-600">Les champs marqués d’un <span className="text-[#10518c]">*</span> sont obligatoires.</p>
+              {!whatsappAvailable && (
+                <p id="contact-unavailable" className="mt-5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
+                  Le contact par WhatsApp sera bientôt disponible. Votre message reste dans le formulaire.
+                </p>
+              )}
 
-              <form aria-labelledby="contact-form-title" aria-describedby="contact-form-help" className="mt-7" onSubmit={handleSubmit} onInput={(event) => {
+              <form aria-labelledby="contact-form-title" aria-describedby={whatsappAvailable ? 'contact-form-help' : 'contact-form-help contact-unavailable'} className="mt-7" onSubmit={handleSubmit} onInput={(event) => {
                 const field = event.target
                 if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) field.setCustomValidity('')
                 setNotice('')
@@ -183,7 +190,7 @@ function Contact() {
                 <div className="mt-5">
                   <label htmlFor="contact-message" className={labelClass}>Votre message <span className="text-[#10518c]">*</span></label>
                   <textarea id="contact-message" name="message" required rows={5} maxLength={1500} value={message} onChange={(event) => setMessage(event.target.value)} aria-describedby="contact-message-help" placeholder="Parlez-nous de votre projet : type de bâtiment, localisation, besoins…" className={`${fieldClass} min-h-36 resize-y leading-7`} />
-                  <p id="contact-message-help" className="mt-2 text-right text-[11px] text-slate-500">{message.length} / 1 500 caractères</p>
+                  <p id="contact-message-help" className="mt-2 text-right text-xs text-slate-600">{message.length} / 1 500 caractères</p>
                 </div>
 
                 {notice && (
@@ -197,7 +204,6 @@ function Contact() {
                   <span className="inline-flex text-[#25d366]"><ServiceIcon name="whatsapp" /></span> Continuer sur WhatsApp
                 </button>
                 <p id="contact-whatsapp-help" className="mt-3 text-center text-xs leading-6 text-slate-500">Votre message sera prérempli dans WhatsApp.<br />Il vous restera à l’envoyer.</p>
-                {!whatsappAvailable && <p className="mt-3 text-center text-xs leading-5 text-slate-500">Le contact par WhatsApp sera bientôt disponible.</p>}
               </form>
             </div>
           </div>

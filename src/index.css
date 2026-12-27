@@ -2,6 +2,11 @@
 :root {
   --color-blue: #10518c;
   --color-ink: #15191f;
+  --color-navy: #0b1828;
+  --color-surface: #f5f7fa;
+  --color-border: #dce5ef;
+  --color-muted: #526477;
+  --content-width: 1240px;
 
   font-family: 'Segoe UI', Arial, sans-serif;
   color: var(--color-ink);
@@ -15,6 +20,11 @@
 body {
   min-width: 280px;
   margin: 0;
+}
+
+::selection {
+  color: #fff;
+  background: #10518c;
 }
 
 a:focus-visible {

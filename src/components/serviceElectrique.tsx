@@ -1,5 +1,6 @@
 ﻿import { Link } from 'react-router-dom'
 import ServiceIcon from './ServiceIcon'
+import OptimizedImage from './OptimizedImage'
 import './Services.css'
 
 const courantFort = [
@@ -62,11 +63,11 @@ function ServiceElectrique() {
   
           <div className="electrical-hero__inner">
             <div className="electrical-hero__copy">
-              <p className="services-eyebrow services-eyebrow--light">Études & ingénierie électrique</p>
-              <h1>Génie <span>électrique.</span></h1>
+              <p className="services-eyebrow services-eyebrow--light">Génie électrique</p>
+              <h1>Études électriques <span>du bâtiment</span></h1>
               <p className="electrical-hero__description">
-                De l’analyse des besoins au suivi des travaux, des études
-                électriques claires, précises et adaptées à chaque projet.
+                Notre bureau d’études électriques dimensionne l’alimentation et l’éclairage
+                des bâtiments au Maroc, ainsi que leurs réseaux de communication et de sécurité.
               </p>
             </div>
             <div className="electrical-hero__domains">
@@ -100,19 +101,18 @@ function ServiceElectrique() {
       <div className="services-container electrical-studies">
         <section id="courant-fort" className="electrical-study" aria-labelledby="cfo-title">
           <figure className="electrical-study__visual">
-            <img src="/CourantFort.webp" alt="Étude de courant fort : tableau électrique, schéma unifilaire, distribution et calcul d’éclairage" width="1536" height="1024" />
+            <OptimizedImage src="/CourantFort.webp" alt="Étude de courant fort : tableau électrique, schéma unifilaire, distribution et calcul d’éclairage" width="1536" height="1024" sizes="(min-width: 1336px) 605px, (min-width: 1024px) 50vw, calc(100vw - 40px)" />
             <figcaption>
               <div><strong>Puissance & distribution</strong><span>Des installations pensées dans leur ensemble.</span></div>
               <span className="electrical-study__code">CFO</span>
             </figcaption>
           </figure>
           <div className="electrical-study__content">
-            <p className="services-eyebrow">01 / Courant fort</p>
-            <h2 id="cfo-title">Courant Fort <span>– CFO</span></h2>
+            <p className="services-eyebrow">01 / Puissance et distribution</p>
+            <h2 id="cfo-title">Courant fort <span>(CFO)</span></h2>
             <p className="electrical-study__description">
-              Nous réalisons les études complètes des installations électriques
-              en courant fort, depuis l’analyse des besoins jusqu’à la
-              conception des plans et schémas électriques.
+              À partir des équipements prévus, nous établissons le bilan de puissance
+              électrique et préparons les plans et schémas de distribution.
             </p>
             <StudyList items={courantFort} />
           </div>
@@ -120,7 +120,7 @@ function ServiceElectrique() {
 
         <section id="courant-faible" className="electrical-study electrical-study--reverse" aria-labelledby="cfa-title">
           <figure className="electrical-study__visual">
-            <img src="/Courant%20Faible%20.webp" alt="Étude de courant faible : réseaux informatiques, communication, vidéosurveillance, contrôle d’accès et sécurité incendie" width="1536" height="1024" loading="lazy" />
+            <OptimizedImage src="/Courant%20Faible%20.webp" alt="Étude de courant faible : réseaux informatiques, communication, vidéosurveillance, contrôle d’accès et sécurité incendie" width="1536" height="1024" sizes="(min-width: 1336px) 605px, (min-width: 1024px) 50vw, calc(100vw - 40px)" loading="lazy" />
             <figcaption>
               <span className="service-symbol"><ServiceIcon name="network" /></span>
               <div><strong>Communication & sécurité</strong><span>Des réseaux connectés aux besoins du bâtiment.</span></div>
@@ -128,11 +128,11 @@ function ServiceElectrique() {
             </figcaption>
           </figure>
           <div className="electrical-study__content">
-            <p className="services-eyebrow">02 / Courant faible</p>
-            <h2 id="cfa-title">Courant Faible <span>– CFA</span></h2>
+            <p className="services-eyebrow">02 / Communication et sécurité</p>
+            <h2 id="cfa-title">Courant faible <span>(CFA)</span></h2>
             <p className="electrical-study__description">
-              Nous concevons également les installations de communication,
-              de sécurité et de gestion technique des bâtiments.
+              Nous concevons les réseaux de communication et les systèmes de sécurité
+              et de gestion technique selon les besoins du bâtiment.
             </p>
             <StudyList items={courantFaible} />
           </div>
@@ -144,7 +144,7 @@ function ServiceElectrique() {
           <div>
             <span className="service-symbol"><ServiceIcon name="layers" /></span>
             <p className="services-eyebrow">Notre approche</p>
-            <h2 id="approach-title">Une approche intégrée<br />et adaptée au projet.</h2>
+            <h2 id="approach-title">Coordination avec les autres corps d’état</h2>
           </div>
           <div className="electrical-prose">
             <p>
@@ -170,7 +170,7 @@ function ServiceElectrique() {
 
       <section id="demarche" className="electrical-process services-container" aria-labelledby="process-title">
         <p className="services-eyebrow">Notre démarche</p>
-        <h2 id="process-title">De l’étude à la réalisation.</h2>
+        <h2 id="process-title">Les étapes de l’étude électrique</h2>
         <p className="electrical-process__intro">Notre bureau d’études accompagne le projet à différentes étapes :</p>
         <ol className="electrical-process__steps">
           {projectSteps.map((step, index) => (
@@ -207,9 +207,12 @@ function ServiceElectrique() {
               nous proposons des solutions électriques adaptées aux
               besoins spécifiques de nos clients.
             </p>
-            <Link className="services-back-link" to="/services">
-              <ServiceIcon name="arrow-left" /> Retour à nos services
-            </Link>
+            <div className="electrical-commitment__actions">
+              <Link className="electrical-contact-link" to="/contact">Parlons de votre projet <ServiceIcon name="arrow-right" /></Link>
+              <Link className="services-back-link" to="/services">
+                <ServiceIcon name="arrow-left" /> Retour à nos services
+              </Link>
+            </div>
           </div>
         </div>
       </section>

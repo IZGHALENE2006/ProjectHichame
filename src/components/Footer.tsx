@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { siteContact } from '../data/siteContact'
 import ServiceIcon from './ServiceIcon'
+import OptimizedImage from './OptimizedImage'
 
 const navigation = [
   { label: 'Accueil', to: '/' },
@@ -21,24 +22,13 @@ const missions = [
   { label: 'Électricité — Courant faible', to: '/services/electrique#courant-faible' },
 ]
 
-const socialNetworks = [
-  { name: 'LinkedIn', icon: 'linkedin', href: siteContact.socials.linkedin },
-  { name: 'WhatsApp', icon: 'whatsapp', href: siteContact.socials.whatsapp },
-  { name: 'Instagram', icon: 'instagram', href: siteContact.socials.instagram },
-  { name: 'Facebook', icon: 'facebook', href: siteContact.socials.facebook },
-] as const
+
 
 const focusClass = 'focus-visible:!outline-sky-300 focus-visible:outline-offset-4'
 const linkClass = `inline-flex min-h-11 items-center rounded-sm py-2 text-base leading-7 text-[#c0ccd6] underline-offset-4 transition-colors hover:text-white hover:underline motion-reduce:transition-none ${focusClass}`
-const headingClass = 'mb-5 border-b border-white/10 pb-4 text-sm font-semibold tracking-[0.12em] text-white uppercase'
+const headingClass = 'mb-5 border-b border-white/15 pb-4 text-sm font-semibold tracking-[0.06em] text-white uppercase'
 const contactIconClass = 'mt-1 shrink-0 [--icon-size:20px]'
-const socialClass = `inline-flex size-11 items-center justify-center rounded-lg border [--icon-size:20px] ${focusClass}`
-const socialColorClass = (icon: string) => icon === 'whatsapp'
-  ? 'border-[#25d366]/30 bg-[#25d366]/10 text-[#25d366]'
-  : 'border-white/15 bg-white/5 text-[#b7c7d5]'
-const socialHoverClass = (icon: string) => icon === 'whatsapp'
-  ? 'hover:border-[#25d366] hover:bg-[#25d366]/20 hover:text-[#59e88e]'
-  : 'hover:border-[#63abe2] hover:bg-[#10518c]/30 hover:text-white'
+
 const currentYear = new Date().getFullYear()
 
 function Footer() {
@@ -49,12 +39,12 @@ function Footer() {
 
   return (
     <footer id="site-footer" className="scroll-mt-32 border-t border-[#193346] bg-[#07131d] text-[#c0ccd6]">
-      <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-x-12 gap-y-10 py-12 sm:grid-cols-2 sm:py-16 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,0.7fr)_minmax(0,1fr)] xl:gap-x-10 xl:py-20">
+      <div className="mx-auto w-full max-w-[1336px] px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-x-10 gap-y-10 py-12 sm:grid-cols-2 sm:py-16 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,0.75fr)_minmax(0,1.1fr)] xl:gap-x-8 xl:py-20">
           <div className="min-w-0">
             <Link to="/" aria-label="H&A Ingénieure — Accueil" className={`inline-flex max-w-full items-center gap-3.5 rounded-md ${focusClass}`}>
               <span className="flex size-[68px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-white p-1.5">
-                <img src="/logo.jpeg" alt="" width="1080" height="823" loading="lazy" className="h-auto w-full" />
+                <OptimizedImage src="/logo.jpeg" alt="" width="1080" height="823" sizes="56px" loading="lazy" className="h-auto w-full" />
               </span>
               <span className="min-w-0">
                 <span className="block text-[22px] leading-tight font-bold tracking-tight text-white"><span className="text-[#63abe2]">H&A</span> Ingénieure</span>
@@ -64,24 +54,14 @@ function Footer() {
             <p className="mt-7 max-w-sm text-base leading-[1.9] text-[#c0ccd6]">Génie civil · Structures · Électricité · Isolation thermique et acoustique.</p>
             <p className="mt-3 max-w-sm text-[15px] leading-7 text-[#9eafbd]">Conception, études, suivi et conseil pour vos projets de construction.</p>
 
-            <div className="mt-6 flex max-w-sm items-center gap-3 rounded2xl border border-white/15 bg-white/5 px-4 py-4">
+            <div className="mt-6 flex max-w-sm items-center gap-3 border-l-2 border-[#63abe2] bg-white/5 px-4 py-4">
               <div>
                 <p className="text-sm leading-6 font-semibold text-[#edf4f9]">BET agréé par l’État</p>
                 <p className="mt-0.5 text-[13px] leading-5 text-[#b7c7d5]">Domaines d’agrément : D14 · D15</p>
               </div>
             </div>
 
-            <ul aria-label="Réseaux sociaux" className="mt-6 flex flex-wrap gap-2.5">
-              {socialNetworks.map((network) => (
-                <li key={network.name}>
-                  {network.href ? (
-                    <a href={network.href} target="_blank" rel="noopener noreferrer" aria-label={`${network.name} (nouvel onglet)`} className={`${socialClass} ${socialColorClass(network.icon)} ${socialHoverClass(network.icon)} transition-colors motion-reduce:transition-none`}><ServiceIcon name={network.icon} /></a>
-                  ) : (
-                    <span role="img" aria-label={`${network.name} — lien à venir`} title={`${network.name} — lien à venir`} className={`${socialClass} ${socialColorClass(network.icon)}`}><ServiceIcon name={network.icon} /></span>
-                  )}
-                </li>
-              ))}
-            </ul>
+
           </div>
 
           <nav aria-labelledby="footer-missions-title" className="min-w-0">
@@ -106,7 +86,7 @@ function Footer() {
                 {siteContact.isPlaceholder ? <span className="min-w-0 break-all">{siteContact.email}</span> : <a href={`mailto:${siteContact.email}`} className={`min-w-0 break-all hover:text-white hover:underline ${focusClass}`}>{siteContact.email}</a>}
               </div>
               {siteContact.phones.map((phone) => (
-                <div key={phone.label} className="flex items-start gap-3">
+                <div key={phone.number} className="flex items-start gap-3">
                   <span className={`${contactIconClass} text-[#60a5fa]`}><ServiceIcon name="phone" /></span>
                   <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
                     {siteContact.isPlaceholder ? <span>{phone.number}</span> : <a href={`tel:${phone.number.replace(/[^\d+]/g, '')}`} className={`hover:text-white hover:underline ${focusClass}`}>{phone.number}</a>}

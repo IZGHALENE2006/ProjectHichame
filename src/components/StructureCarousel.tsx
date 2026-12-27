@@ -2,6 +2,10 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { gsap } from 'gsap'
 import { structureSlides } from '../data/civilServices'
 import ServiceIcon from './ServiceIcon'
+import OptimizedImage from './OptimizedImage'
+import { useAdjacentImagePreload } from '../hooks/useAdjacentImagePreload'
+
+const displaySizes = '(min-width: 1280px) 695px, (min-width: 1024px) 55vw, calc(100vw - 40px)'
 
 const controlClass = 'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#10518c] transition-colors hover:border-[#10518c] hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10518c] motion-reduce:transition-none'
 
@@ -50,12 +54,7 @@ function StructureCarousel() {
     return () => window.clearTimeout(timer)
   }, [index, autoPlaying, move])
 
-  useEffect(() => {
-    for (const step of [-1, 1]) {
-      const image = new Image()
-      image.src = structureSlides[(index + step + structureSlides.length) % structureSlides.length].src
-    }
-  }, [index])
+  useAdjacentImagePreload(structureSlides, index, displaySizes, isInView && isVisible, slideElement)
 
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
@@ -110,7 +109,7 @@ function StructureCarousel() {
           onPointerCancel={() => { touchStart.current = null }}
         >
           <div ref={slideElement} className="h-full w-full p-3 sm:p-5">
-            <img key={slide.src} src={slide.src} alt={slide.alt} className="h-full w-full object-contain" draggable={false} />
+            <OptimizedImage key={slide.src} src={slide.src} alt={slide.alt} sizes={displaySizes} loading="lazy" className="h-full w-full object-contain" draggable={false} />
           </div>
         </div>
         <figcaption className="min-h-20 border-t border-slate-100 bg-slate-50/60 px-5 py-4" aria-live={isPlaying && !reducedMotion ? 'off' : 'polite'} aria-atomic="true">

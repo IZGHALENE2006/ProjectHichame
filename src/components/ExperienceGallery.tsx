@@ -3,6 +3,10 @@ import type { KeyboardEvent } from 'react'
 import { gsap } from 'gsap'
 import type { ExperienceImage } from '../data/experienceProjects'
 import ServiceIcon from './ServiceIcon'
+import OptimizedImage from './OptimizedImage'
+import { useAdjacentImagePreload } from '../hooks/useAdjacentImagePreload'
+
+const displaySizes = '(min-width: 1336px) 694px, (min-width: 1024px) 55vw, calc(100vw - 40px)'
 
 const controlClass = 'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#10518c] transition-colors hover:border-[#10518c] hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#10518c] motion-reduce:transition-none [--icon-size:20px]'
 
@@ -65,12 +69,7 @@ function ExperienceGallery({ images, title }: { images: ExperienceImage[]; title
     return () => window.clearTimeout(timer)
   }, [index, autoPlaying, move])
 
-  useEffect(() => {
-    for (const step of [-1, 1]) {
-      const next = new Image()
-      next.src = images[(index + step + images.length) % images.length].src
-    }
-  }, [index, images])
+  useAdjacentImagePreload(images, index, displaySizes, inView && visible && !expanded, frame)
 
   useLayoutEffect(() => {
     if (reducedMotion) return
@@ -144,9 +143,9 @@ function ExperienceGallery({ images, title }: { images: ExperienceImage[]; title
           }}
         >
           <div ref={frame} className="h-full w-full">
-            <img src={image.src} alt={image.alt} width={image.width} height={image.height} draggable={false} className="h-full w-full object-contain" />
+            <OptimizedImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={displaySizes} draggable={false} className="h-full w-full object-contain" />
           </div>
-          <span className="absolute right-3 bottom-3 rounded-full border border-slate-200 bg-white/95 px-3 py-1.5 text-[11px] font-medium text-[#10518c] shadow-sm transition-colors group-hover:bg-[#10518c] group-hover:text-white motion-reduce:transition-none sm:right-4 sm:bottom-4">Agrandir l’image</span>
+          <span className="absolute right-3 bottom-3 rounded-full border border-slate-200 bg-white/95 px-3 py-1.5 text-xs font-medium text-[#10518c] shadow-sm transition-colors group-hover:bg-[#10518c] group-hover:text-white motion-reduce:transition-none sm:right-4 sm:bottom-4">Agrandir l’image</span>
         </button>
 
         <figcaption aria-live={autoPlaying ? 'off' : 'polite'} aria-atomic="true" className="min-h-20 border-y border-slate-100 px-4 py-4 sm:px-6">
@@ -162,8 +161,8 @@ function ExperienceGallery({ images, title }: { images: ExperienceImage[]; title
             direction.current = itemIndex >= index ? 1 : -1
             setIndex(itemIndex)
           }}>
-            <span className="block aspect-[4/3] overflow-hidden rounded-md border border-slate-100 bg-white"><img src={item.src} alt="" width={item.width} height={item.height} loading="lazy" className="h-full w-full object-contain" /></span>
-            <span className={`mt-1.5 block pb-1 text-center text-[10px] leading-4 ${itemIndex === index ? 'font-semibold text-[#10518c]' : 'text-slate-500'}`}>{item.shortTitle}</span>
+            <span className="block aspect-[4/3] overflow-hidden rounded-md border border-slate-100 bg-white"><OptimizedImage thumbnail src={item.src} alt="" width={item.width} height={item.height} loading="lazy" className="h-full w-full object-contain" /></span>
+            <span className={`mt-1.5 block pb-1 text-center text-xs leading-4 ${itemIndex === index ? 'font-semibold text-[#10518c]' : 'text-slate-600'}`}>{item.shortTitle}</span>
           </button>
         ))}
       </div>

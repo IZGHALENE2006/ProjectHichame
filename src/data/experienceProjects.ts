@@ -22,9 +22,9 @@ export interface ExperienceProject {
 export const experienceProjects: ExperienceProject[] = [
   {
     id: 'photovoltaique-50-kwc',
-    title: 'Un projet solaire, une étude structurelle.',
+    title: 'Toiture photovoltaïque de 50 kWc',
     category: 'Génie civil · Photovoltaïque',
-    description: 'Étude de faisabilité structurelle et établissement des notes de calcul pour une installation photovoltaïque d’une puissance totale de 50 kWc sur un bâtiment existant.',
+    description: 'Le bureau a modélisé la structure existante et étudié les charges liées aux panneaux solaires. Les notes de calcul servent à évaluer la faisabilité du projet.',
     power: '50 kWc',
     building: 'Bâtiment existant',
     missions: ['Étude de faisabilité structurelle', 'Établissement des notes de calcul'],

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ServiceIcon from './ServiceIcon'
+import OptimizedImage from './OptimizedImage'
 import './Services.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -41,12 +42,12 @@ function NousServices() {
         <header className="services-intro">
           <p className="services-eyebrow">Nos domaines d’expertise</p>
           <h1 id="services-title">
-            <span className="services-intro__line"><span>Deux expertises.</span></span>{' '}
-            <span className="services-intro__line services-intro__line--accent"><span>Une même exigence.</span></span>
+            <span className="services-intro__line"><span>Études techniques</span></span>{' '}
+            <span className="services-intro__line services-intro__line--accent"><span>pour votre bâtiment.</span></span>
           </h1>
           <p className="services-intro__description">
-            Du génie civil au génie électrique, nous concevons des solutions
-            techniques adaptées à la nature et aux ambitions de votre projet.
+            Construction, rénovation ou agrandissement : notre bureau d’études techniques
+            accompagne les particuliers et les entreprises au Maroc en génie civil et électrique.
           </p>
           <span className="services-intro__rule" aria-hidden="true" />
         </header>
@@ -55,7 +56,7 @@ function NousServices() {
           <div className="service-choice-wrap">
             <Link className="service-choice service-choice--link service-choice--civil" to="/services/civil" aria-label="Découvrir le service Génie civil">
               <div className="service-choice__image">
-                <img src="/photoAccueil.jpeg" alt="Ingénieurs étudiant les plans sur un chantier de construction" width="960" height="640" />
+                <OptimizedImage src="/photoAccueil.jpeg" alt="Ingénieurs étudiant les plans sur un chantier de construction" width="960" height="640" sizes="(min-width: 1336px) 605px, (min-width: 681px) calc(50vw - 48px), calc(100vw - 40px)" />
                 <span className="service-choice__label">Structures & bâtiment</span>
               </div>
               <div className="service-choice__body">
@@ -65,8 +66,8 @@ function NousServices() {
                 </div>
                 <h2>Génie civil</h2>
                 <p>
-                  Des études structurelles aux performances thermiques et acoustiques,
-                  une approche globale de votre bâtiment.
+                  Pour une construction ou une surélévation, nous étudions la structure
+                  du bâtiment et son isolation thermique et acoustique.
                 </p>
                 <ul className="service-tags" aria-label="Expertises en génie civil">
                   <li>Structures</li>
@@ -84,7 +85,7 @@ function NousServices() {
           <div className="service-choice-wrap">
             <Link className="service-choice service-choice--link service-choice--electric" to="/services/electrique" aria-label="Découvrir le service Génie électrique">
               <div className="service-choice__image">
-                <img src="/CourantFort.webp" alt="Bâtiment et équipements de distribution électrique" width="1536" height="1024" />
+                <OptimizedImage src="/CourantFort.webp" alt="Bâtiment et équipements de distribution électrique" width="1536" height="1024" sizes="(min-width: 1336px) 605px, (min-width: 681px) calc(50vw - 48px), calc(100vw - 40px)" />
                 <span className="service-choice__label">Énergie & réseaux</span>
               </div>
               <div className="service-choice__body">
@@ -94,8 +95,8 @@ function NousServices() {
                 </div>
                 <h2>Génie électrique</h2>
                 <p>
-                  Des études complètes en courant fort et courant faible pour des
-                  installations sûres, fiables et adaptées à vos besoins.
+                  Nous réalisons les études en courant fort et courant faible :
+                  bilan de puissance, distribution électrique et réseaux de communication.
                 </p>
                 <ul className="service-tags" aria-label="Expertises en génie électrique">
                   <li>Courant fort · CFO</li>
@@ -114,8 +115,8 @@ function NousServices() {
           <div className="services-assistance__copy">
             <span className="services-assistance__icon"><ServiceIcon name="drafting" /></span>
             <div>
-              <h2>Un projet, deux expertises ?</h2>
-              <p>Échangeons sur vos besoins pour vous orienter vers les études adaptées.</p>
+              <h2>Besoin des deux études ?</h2>
+              <p>Décrivez votre bâtiment et les travaux prévus pour définir les études à mener.</p>
             </div>
           </div>
           <Link to="/contact">Parlons de votre projet <ServiceIcon name="arrow-right" /></Link>

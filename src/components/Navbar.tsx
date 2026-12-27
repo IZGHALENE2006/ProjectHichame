@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import ServiceIcon from './ServiceIcon'
+import OptimizedImage from './OptimizedImage'
 import './Navbar.css'
 
 function Navbar() {
@@ -62,13 +63,13 @@ function Navbar() {
     <header ref={header} className="site-header">
       <nav className="navbar" aria-label="Navigation principale">
         <Link className="navbar__brand" to="/" aria-label="H&A Ingénieure — Accueil" onClick={closeNavigation}>
-          <img
+          <OptimizedImage
             className="navbar__logo"
             src="/logo.jpeg"
             alt=""
             width="1080"
             height="823"
-            fetchPriority="high"
+            sizes="78px"
           />
           <span className="navbar__identity">
             <span className="navbar__name"><span>H&A</span> Ingénieure</span>
@@ -131,11 +132,6 @@ function Navbar() {
                   <NavLink className="navbar__submenu-link" to="/services/electrique" onClick={closeNavigation}>
                     Génie électrique
                   </NavLink>
-                </li>
-                <li>
-                  <span className="navbar__submenu-link navbar__submenu-link--disabled" aria-disabled="true">
-                    Test1 <span className="navbar__soon">Bientôt</span>
-                  </span>
                 </li>
               </ul>
             </div>
