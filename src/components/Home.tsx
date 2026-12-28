@@ -250,7 +250,7 @@ function Home() {
               <h2 id="home-project-title">{featuredProject.title}</h2>
               <p className="home-project__description">{featuredProject.description}</p>
               <dl className="home-project__facts">
-                <div><dt>Puissance</dt><dd>{featuredProject.power}</dd></div>
+                <div><dt>Puissance</dt><dd>{featuredProject.keyFigure.value}</dd></div>
                 <div><dt>Projet</dt><dd>{featuredProject.building}</dd></div>
               </dl>
               <Link className="home-project__link" to={`/experiences#${featuredProject.id}`}>

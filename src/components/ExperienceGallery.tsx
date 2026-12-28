@@ -10,7 +10,7 @@ const displaySizes = '(min-width: 1336px) 694px, (min-width: 1024px) 55vw, calc(
 
 const controlClass = 'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#10518c] transition-colors hover:border-[#10518c] hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#10518c] motion-reduce:transition-none [--icon-size:20px]'
 
-function ExperienceGallery({ images, title }: { images: ExperienceImage[]; title: string }) {
+function ExperienceGallery({ images, title, loading = 'eager' }: { images: ExperienceImage[]; title: string; loading?: 'eager' | 'lazy' }) {
   const gallery = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -143,7 +143,7 @@ function ExperienceGallery({ images, title }: { images: ExperienceImage[]; title
           }}
         >
           <div ref={frame} className="h-full w-full">
-            <OptimizedImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={displaySizes} draggable={false} className="h-full w-full object-contain" />
+            <OptimizedImage src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={displaySizes} loading={loading} draggable={false} className="h-full w-full object-contain" />
           </div>
           <span className="absolute right-3 bottom-3 rounded-full border border-slate-200 bg-white/95 px-3 py-1.5 text-xs font-medium text-[#10518c] shadow-sm transition-colors group-hover:bg-[#10518c] group-hover:text-white motion-reduce:transition-none sm:right-4 sm:bottom-4">Agrandir l’image</span>
         </button>

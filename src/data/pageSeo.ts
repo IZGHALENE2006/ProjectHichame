@@ -25,9 +25,9 @@ export const pageSeo: Record<string, PageSeo> = {
       'Du bilan de puissance aux plans de distribution, nous dimensionnons les installations électriques et étudions les réseaux de communication du bâtiment.',
   },
   '/experiences': {
-    title: 'Étude de structure pour toiture photovoltaïque',
+    title: 'Études de structure : photovoltaïque et hangar',
     description:
-      'Découvrez comment le bureau a étudié la structure d’un bâtiment existant pour évaluer la faisabilité d’une installation photovoltaïque de 50 kWc.',
+      'Découvrez nos études de faisabilité : toiture photovoltaïque de 50 kWc et hangar d’environ 1 996 m² à Aïn Jawhara, commune de Tiflet, province de Khémisset.',
   },
   '/contact': {
     title: 'Contact et demande de devis',

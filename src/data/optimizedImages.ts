@@ -67,6 +67,62 @@ export const optimizedImages: Record<string, OptimizedImageSource> = {
     "height": 842,
     "thumbnail": "/optimized/experience-5-thumb.webp"
   },
+  "/imageProject2/1.jpeg": {
+    "src": "/optimized/experience-hangar-1-637.webp",
+    "srcSet": "/optimized/experience-hangar-1-480.webp 480w, /optimized/experience-hangar-1-637.webp 637w",
+    "width": 637,
+    "height": 469,
+    "thumbnail": "/optimized/experience-hangar-1-thumb.webp"
+  },
+  "/imageProject2/2.jpeg": {
+    "src": "/optimized/experience-hangar-2-984.webp",
+    "srcSet": "/optimized/experience-hangar-2-480.webp 480w, /optimized/experience-hangar-2-984.webp 984w",
+    "width": 984,
+    "height": 411,
+    "thumbnail": "/optimized/experience-hangar-2-thumb.webp"
+  },
+  "/imageProject2/3.jpeg": {
+    "src": "/optimized/experience-hangar-3-903.webp",
+    "srcSet": "/optimized/experience-hangar-3-480.webp 480w, /optimized/experience-hangar-3-903.webp 903w",
+    "width": 903,
+    "height": 369,
+    "thumbnail": "/optimized/experience-hangar-3-thumb.webp"
+  },
+  "/imageProject2/4.jpeg": {
+    "src": "/optimized/experience-hangar-4-928.webp",
+    "srcSet": "/optimized/experience-hangar-4-480.webp 480w, /optimized/experience-hangar-4-928.webp 928w",
+    "width": 928,
+    "height": 375,
+    "thumbnail": "/optimized/experience-hangar-4-thumb.webp"
+  },
+  "/imageProject2/5.jpeg": {
+    "src": "/optimized/experience-hangar-5-703.webp",
+    "srcSet": "/optimized/experience-hangar-5-480.webp 480w, /optimized/experience-hangar-5-703.webp 703w",
+    "width": 703,
+    "height": 406,
+    "thumbnail": "/optimized/experience-hangar-5-thumb.webp"
+  },
+  "/imageProject2/6.jpeg": {
+    "src": "/optimized/experience-hangar-6-881.webp",
+    "srcSet": "/optimized/experience-hangar-6-480.webp 480w, /optimized/experience-hangar-6-881.webp 881w",
+    "width": 881,
+    "height": 480,
+    "thumbnail": "/optimized/experience-hangar-6-thumb.webp"
+  },
+  "/imageProject2/7.jpeg": {
+    "src": "/optimized/experience-hangar-7-1026.webp",
+    "srcSet": "/optimized/experience-hangar-7-480.webp 480w, /optimized/experience-hangar-7-960.webp 960w, /optimized/experience-hangar-7-1026.webp 1026w",
+    "width": 1026,
+    "height": 614,
+    "thumbnail": "/optimized/experience-hangar-7-thumb.webp"
+  },
+  "/imageProject2/8.jpeg": {
+    "src": "/optimized/experience-hangar-8-750.webp",
+    "srcSet": "/optimized/experience-hangar-8-480.webp 480w, /optimized/experience-hangar-8-750.webp 750w",
+    "width": 750,
+    "height": 383,
+    "thumbnail": "/optimized/experience-hangar-8-thumb.webp"
+  },
   "/images_Statique/img1.png": {
     "src": "/optimized/structure-1-689.webp",
     "srcSet": "/optimized/structure-1-689.webp 689w",

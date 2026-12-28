@@ -37,7 +37,7 @@ function NousExp() {
             <p data-experience-intro className="mb-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.18em] text-[#a9d5ff] uppercase before:h-px before:w-7 before:bg-current">Études & références</p>
             <h1 data-experience-intro className="text-balance text-[42px] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-6xl lg:text-[68px]">Nos études de structure <span className="text-[#8dc8ff]">en pratique</span></h1>
           </div>
-          <p data-experience-intro className="max-w-lg text-sm leading-7 text-[#c0d3e5] sm:text-base sm:leading-8">Une toiture existante peut-elle accueillir des panneaux solaires ? Découvrez le plan du bâtiment, le modèle de calcul et les charges prises en compte.</p>
+          <p data-experience-intro className="max-w-lg text-sm leading-7 text-[#c0d3e5] sm:text-base sm:leading-8">D’une toiture photovoltaïque à un projet de hangar, découvrez nos études de faisabilité et de structure à travers les plans, les modèles et les vues de chaque projet.</p>
         </div>
       </header>
 
@@ -57,17 +57,23 @@ function NousExp() {
 
                 <dl className="mt-7 grid grid-cols-[0.85fr_1.15fr] gap-4 border-y border-[#dce5ef] py-6 sm:mt-8">
                   <div>
-                    <dt className="mb-2 text-[10px] font-semibold tracking-[0.1em] text-slate-500 uppercase">Puissance totale</dt>
-                    <dd className="text-[28px] leading-tight font-semibold tracking-tight text-[#10518c] sm:text-[34px]">{project.power}</dd>
+                    <dt className="mb-2 text-[10px] font-semibold tracking-[0.1em] text-slate-500 uppercase">{project.keyFigure.label}</dt>
+                    <dd className="text-[28px] leading-tight font-semibold tracking-tight text-[#10518c] sm:text-[34px]">{project.keyFigure.value}</dd>
                   </div>
                   <div className="border-l border-[#dce5ef] pl-4 sm:pl-6">
                     <dt className="mb-2 text-[10px] font-semibold tracking-[0.1em] text-slate-500 uppercase">Type de projet</dt>
-                    <dd className="text-sm leading-6 font-medium text-slate-800">Installation photovoltaïque<br /><span className="font-normal text-slate-500">{project.building}</span></dd>
+                    <dd className="text-sm leading-6 font-medium text-slate-800">{project.projectType}<br /><span className="font-normal text-slate-500">{project.building}</span></dd>
                   </div>
+                  {project.location && (
+                    <div className="col-span-2 border-t border-[#dce5ef] pt-4">
+                      <dt className="mb-2 text-[10px] font-semibold tracking-[0.1em] text-slate-500 uppercase">Localisation</dt>
+                      <dd className="text-sm leading-6 text-slate-600">{project.location}</dd>
+                    </div>
+                  )}
                 </dl>
 
                 <div className="mt-7 sm:mt-8">
-                  <h3 className="text-sm font-semibold text-slate-800">Les étapes de la mission</h3>
+                  <h3 className="text-sm font-semibold text-slate-800">{project.missions.length === 1 ? 'La mission' : 'Les étapes de la mission'}</h3>
                   <ul className="mt-4 space-y-3.5">
                     {project.missions.map((mission) => (
                       <li key={mission} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
@@ -81,7 +87,7 @@ function NousExp() {
               </div>
 
               <div data-experience-reveal className="min-w-0">
-                <ExperienceGallery images={project.images} title={project.title} />
+                <ExperienceGallery images={project.images} title={project.title} loading={projectIndex === 0 ? 'eager' : 'lazy'} />
                 <p className="mt-4 text-center text-[13px] leading-6 text-slate-600">{project.images.length} vues du projet · Cliquez sur une image pour l’agrandir.</p>
               </div>
             </div>

@@ -23,6 +23,7 @@ const sources = [
   ['courant-fort', '/CourantFort.webp', [480, 960, 1536], 'diagram'],
   ['courant-faible', '/Courant Faible .webp', [480, 960, 1600], 'diagram'],
   ...[1, 2, 3, 4, 5].map(number => [`experience-${number}`, `/image_project_exprince/img${number}.png`, [480, 960], number < 4 ? 'diagram' : 'plan']),
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map(number => [`experience-hangar-${number}`, `/imageProject2/${number}.jpeg`, [480, 960], number === 1 ? 'photo' : 'diagram']),
   ...[1, 2, 3, 4, 5, 6].map(number => [`structure-${number}`, `/images_Statique/img${number}.${number === 6 ? 'jpg' : 'png'}`, [480, 960], number === 6 ? 'photo' : 'plan']),
   ['thermique', '/images_Isolation thermique/img1.jpg', [390], 'photo'],
   ['acoustique', '/images_Isolation phonique et acoustique/img1.jpg', [390], 'photo'],
