@@ -4,21 +4,14 @@ import OptimizedImage from './OptimizedImage'
 import './Services.css'
 
 const courantFort = [
-  'Étude et bilan de puissance électrique',
-  'Dimensionnement des installations électriques',
-  'Conception des tableaux électriques TGBT, TD et tableaux divisionnaires',
-  'Études des réseaux de distribution électrique BT et MT',
-  'Dimensionnement des câbles et canalisations électriques',
-  'Étude des protections électriques et de la sélectivité',
-  'Étude de mise à la terre et des régimes de neutre',
-  'Étude de protection contre les surtensions et la foudre',
-  'Conception des installations d’éclairage intérieur et extérieur',
-  'Étude de l’éclairage de sécurité',
-  'Études et dimensionnement des groupes électrogènes et sources de secours',
-  'Études des postes de transformation et équipements moyenne tension',
-  'Études des installations photovoltaïques et de leur raccordement électrique',
-  'Élaboration des schémas unifilaires et plans d’implantation',
-  'Élaboration des dossiers techniques nécessaires à la réalisation des travaux',
+  'Études de conception et dimensionnement des installations électriques.',
+  'Élaboration des plans et schémas électriques.',
+  'Réalisation des notes de calcul électriques.',
+  'Dimensionnement des équipements et des réseaux de distribution électrique.',
+  'Élaboration des plans d’éclairage et de prises de courant.',
+  'Études des installations d’alimentation électrique et de distribution BT.',
+  'Rédaction des Cahiers des Prescriptions Spéciales (CPS).',
+  'Élaboration des dossiers techniques et des plans d’exécution.',
 ]
 
 const courantFaible = [
@@ -109,12 +102,21 @@ function ServiceElectrique() {
           </figure>
           <div className="electrical-study__content">
             <p className="services-eyebrow">01 / Puissance et distribution</p>
-            <h2 id="cfo-title">Courant fort <span>(CFO)</span></h2>
+            <h2 id="cfo-title">Études en génie électrique – Courants forts <span>(CFO)</span></h2>
             <p className="electrical-study__description">
-              À partir des équipements prévus, nous établissons le bilan de puissance
-              électrique et préparons les plans et schémas de distribution.
+              Nous assurons la conception et le dimensionnement des installations électriques
+              en courants forts (CFO), en proposant des solutions techniques adaptées aux exigences
+              de chaque projet. Notre approche repose sur la maîtrise des aspects techniques,
+              la sécurité des installations et l’optimisation des performances énergétiques.
             </p>
+            <h3 className="mb-4 text-base font-semibold">Nos prestations comprennent :</h3>
             <StudyList items={courantFort} />
+            <p className="electrical-study__description pt-6">
+              Nous intervenons sur des projets résidentiels, tertiaires et industriels dans toutes
+              les villes du Royaume du Maroc, avec pour objectif de garantir des installations
+              fiables, sécurisées, performantes et conformes aux normes et réglementations
+              techniques en vigueur.
+            </p>
           </div>
         </section>
 

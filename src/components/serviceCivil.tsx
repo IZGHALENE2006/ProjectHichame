@@ -86,23 +86,7 @@ function ServiceSection({ service, active }: { service: CivilService; active: bo
             </div>
           )}
 
-          <div data-civil-reveal className="min-w-0">
-            <div className="mb-2 flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-[#edf4fc] text-[#10518c] [--icon-size:20px]"><ServiceIcon name={service.icon} /></span>
-              <h3 className="text-xl font-semibold tracking-tight text-slate-900">Nos prestations</h3>
-            </div>
-            <ul className="m-0 list-none divide-y divide-slate-200/80 p-0" aria-label={`Prestations : ${service.navTitle}`}>
-              {service.prestations.map((item) => (
-                <li key={item.title} className="flex gap-3 py-4">
-                  <span className="mt-1 shrink-0 text-[#10518c] [--icon-size:16px]"><ServiceIcon name="check" /></span>
-                  <div>
-                    <h4 className="text-base leading-relaxed font-semibold text-slate-800">{item.title}</h4>
-                    <p className="mt-1 text-[15px] leading-[1.75] text-slate-600">{item.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+
 
         </div>
 
