@@ -1,0 +1,237 @@
+.civil-page .civil-navigation {
+  position: sticky;
+  top: 88px;
+  z-index: 15;
+  background: #fff;
+}
+
+.civil-navigation .civil-navigation__links {
+  gap: 8px;
+  padding-block: 10px;
+}
+
+.civil-navigation .civil-navigation__links a {
+  min-width: 0;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.civil-navigation .civil-navigation__links a .service-icon {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font-size: 20px;
+}
+
+.civil-navigation .civil-navigation__links a:hover,
+.civil-navigation .civil-navigation__links a[aria-current='location'] {
+  color: #10518c;
+  border-color: #d5e4f3;
+  background: #edf4fb;
+}
+
+.civil-navigation .civil-navigation__links a[aria-current='location'] {
+  font-weight: 650;
+}
+
+.civil-service-section {
+  scroll-margin-top: 168px;
+}
+
+.civil-service-section[hidden] {
+  display: none;
+}
+
+.civil-interventions {
+  margin-bottom: 48px;
+  padding: 32px;
+  border: 1px solid #dce5ef;
+  border-radius: 6px;
+  background: #f7f9fc;
+}
+
+.civil-interventions__heading {
+  margin-bottom: 24px;
+}
+
+.civil-interventions__heading h3 {
+  color: #15191f;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.civil-interventions__heading p {
+  margin-top: 8px;
+  color: #526477;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.civil-interventions__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.civil-interventions__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  padding-block: 20px;
+  border-top: 1px solid #dce5ef;
+  color: #34465b;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.civil-interventions__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dce7f2;
+  border-radius: 4px;
+  color: #10518c;
+  background: #fff;
+  --icon-size: 21px;
+}
+
+.civil-pager {
+  padding-block: 28px;
+  border-bottom: 1px solid #dce5ef;
+  background: #f7f9fc;
+}
+
+.civil-pager__links {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.civil-pager__link {
+  display: flex;
+  min-height: 80px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid #dce5ef;
+  border-radius: 4px;
+  color: #10518c;
+  background: #fff;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.civil-pager__link:hover {
+  border-color: #adc5dc;
+  background: #edf4fb;
+}
+
+.civil-pager__label {
+  display: block;
+  margin-bottom: 4px;
+  color: #526477;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.civil-pager__link strong {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.civil-pager__link--next {
+  margin-left: auto;
+  border-color: #10518c;
+  color: #fff;
+  background: #10518c;
+}
+
+.civil-pager__link--next .civil-pager__label {
+  color: #d5e7f9;
+}
+
+.civil-pager__link--next:hover {
+  border-color: #0b3e6b;
+  background: #0b3e6b;
+}
+
+@media (max-width: 1023px) {
+  .civil-page .civil-navigation {
+    top: 80px;
+  }
+}
+
+@media (max-width: 639px) {
+  .civil-navigation .civil-navigation__links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .civil-navigation .civil-navigation__links a {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+
+  .civil-navigation .civil-navigation__links a .service-icon {
+    display: none;
+  }
+
+  .civil-service-section {
+    scroll-margin-top: 156px;
+  }
+
+  .civil-interventions {
+    margin-bottom: 40px;
+    padding: 22px 18px;
+  }
+
+  .civil-interventions__heading h3 {
+    font-size: 22px;
+  }
+
+  .civil-interventions__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .civil-interventions__list li {
+    gap: 12px;
+    padding-block: 16px;
+    font-size: 14px;
+  }
+
+  .civil-pager__links {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .civil-pager__link {
+    justify-content: flex-start;
+  }
+
+  .civil-pager__link--next {
+    justify-content: space-between;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .civil-navigation .civil-navigation__links a,
+  .civil-pager__link {
+    transition: none;
+  }
+}

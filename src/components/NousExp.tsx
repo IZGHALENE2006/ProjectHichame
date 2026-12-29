@@ -1,31 +1,54 @@
-import { useLayoutEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { experienceProjects } from '../data/experienceProjects'
 import ExperienceGallery from './ExperienceGallery'
 import ServiceIcon from './ServiceIcon'
+import OptimizedImage from './OptimizedImage'
+import './Realizations.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const containerClass = 'mx-auto w-full max-w-[1336px] px-5 sm:px-8 lg:px-12'
+// Keep the listing image preload in generate-static-pages.mjs in sync.
+const cardSizes = '(min-width: 1336px) 604px, (min-width: 1024px) calc(50vw - 64px), (min-width: 768px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)'
 
 function NousExp() {
+  const { hash } = useLocation()
+  const selectedProject = experienceProjects.find((project) => hash === `#${project.id}`)
   const page = useRef<HTMLDivElement>(null)
+  const content = useRef<HTMLDivElement>(null)
+  const previousProjectId = useRef(selectedProject?.id)
 
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('[data-experience-intro]', { y: 22, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out', clearProps: 'opacity,transform' })
-      gsap.utils.toArray<HTMLElement>('[data-experience-reveal]', page.current).forEach((element) => {
+    }, page)
+    return () => media.revert()
+  }, [])
+
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.utils.toArray<HTMLElement>('[data-experience-reveal]', content.current).filter((element) => !element.closest('[hidden]')).forEach((element) => {
         gsap.from(element, {
           y: 28, opacity: 0, duration: 0.75, ease: 'power2.out', clearProps: 'opacity,transform',
           scrollTrigger: { trigger: element, start: 'top 94%', once: true },
         })
       })
-    }, page)
+    }, content)
     return () => media.revert()
-  }, [])
+  }, [selectedProject?.id])
+
+  useEffect(() => {
+    const previousId = previousProjectId.current
+    if (previousId === selectedProject?.id) return
+    previousProjectId.current = selectedProject?.id
+    const targetId = selectedProject ? `${selectedProject.id}-title` : `${previousId}-card-link`
+    document.getElementById(targetId)?.focus({ preventScroll: true })
+  }, [selectedProject])
 
   return (
     <div ref={page} className="bg-[#f6f8fb]">
@@ -35,15 +58,36 @@ function NousExp() {
         <div className={`${containerClass} grid items-end gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
           <div>
             <p data-experience-intro className="mb-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.18em] text-[#a9d5ff] uppercase before:h-px before:w-7 before:bg-current">Études & références</p>
-            <h1 data-experience-intro className="text-balance text-[42px] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-6xl lg:text-[68px]">Nos études de structure <span className="text-[#8dc8ff]">en pratique</span></h1>
+            <h1 data-experience-intro className="text-balance text-[42px] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-6xl lg:text-[68px]">Nos <span className="text-[#8dc8ff]">réalisations</span></h1>
           </div>
-          <p data-experience-intro className="max-w-lg text-sm leading-7 text-[#c0d3e5] sm:text-base sm:leading-8">D’une toiture photovoltaïque à un projet de hangar, découvrez nos études de faisabilité et de structure à travers les plans, les modèles et les vues de chaque projet.</p>
+          <p data-experience-intro className="max-w-lg text-sm leading-7 text-[#c0d3e5] sm:text-base sm:leading-8">Découvrez nos études de faisabilité et de structure. Sélectionnez un projet pour consulter sa présentation, ses plans et ses vues de calcul.</p>
         </div>
       </header>
 
-      <div className={`${containerClass} py-10 sm:py-14 lg:py-16`}>
+      <div ref={content} className={`${containerClass} py-10 sm:py-14 lg:py-16`}>
+        <section id="realisations" aria-label="Nos projets" hidden={Boolean(selectedProject)} className="realization-grid scroll-mt-28">
+          {experienceProjects.map((project, index) => (
+            <article key={project.id} data-experience-reveal className="realization-card">
+              <Link id={`${project.id}-card-link`} to={`/experiences#${project.id}`} className="realization-card__link" aria-labelledby={`${project.id}-card-title`}>
+                <div className="realization-card__visual">
+                  {!selectedProject && <OptimizedImage src={project.images[0].src} alt={project.images[0].alt} width={project.images[0].width} height={project.images[0].height} sizes={cardSizes} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} className="realization-card__image" />}
+                </div>
+                <div className="realization-card__body">
+                  <p className="realization-card__category">{project.category}</p>
+                  <h2 id={`${project.id}-card-title`}>{project.title}</h2>
+                  <span className="realization-card__action" aria-hidden="true">Découvrir le projet <ServiceIcon name="arrow-right" /></span>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </section>
+
+        {selectedProject && (
+          <Link to="/experiences#realisations" className="realization-back"><ServiceIcon name="arrow-left" />Retour aux réalisations</Link>
+        )}
+
         {experienceProjects.map((project, projectIndex) => (
-          <article key={project.id} id={project.id} aria-labelledby={`${project.id}-title`} className="scroll-mt-28 not-first:mt-20">
+          <article key={project.id} id={project.id} hidden={selectedProject?.id !== project.id} aria-labelledby={`${project.id}-title`} className="realization-detail scroll-mt-28">
             <div data-experience-reveal className="mb-7 flex flex-wrap items-center gap-3 sm:mb-9">
               <span className="inline-flex size-9 items-center justify-center rounded-full border border-[#cfdeed] bg-white font-mono text-xs text-[#10518c]">{String(projectIndex + 1).padStart(2, '0')}</span>
               <p className="text-[10px] font-semibold tracking-[0.11em] text-[#10518c] uppercase sm:text-[11px]">{project.category}</p>
@@ -52,7 +96,7 @@ function NousExp() {
 
             <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-12 xl:gap-16">
               <div data-experience-reveal className="min-w-0 lg:sticky lg:top-32">
-                <h2 id={`${project.id}-title`} className="max-w-lg text-balance text-[32px] leading-[1.17] font-semibold tracking-[-0.04em] text-[#15191f] sm:text-[40px] lg:text-[43px]">{project.title}</h2>
+                <h2 id={`${project.id}-title`} tabIndex={-1} className="max-w-lg text-balance text-[32px] leading-[1.17] font-semibold tracking-[-0.04em] text-[#15191f] focus:outline-none sm:text-[40px] lg:text-[43px]">{project.title}</h2>
                 <p className="mt-5 max-w-lg text-[15px] leading-[1.8] text-slate-600 sm:mt-6 sm:text-base">{project.description}</p>
 
                 <dl className="mt-7 grid grid-cols-[0.85fr_1.15fr] gap-4 border-y border-[#dce5ef] py-6 sm:mt-8">
@@ -87,7 +131,7 @@ function NousExp() {
               </div>
 
               <div data-experience-reveal className="min-w-0">
-                <ExperienceGallery images={project.images} title={project.title} loading={projectIndex === 0 ? 'eager' : 'lazy'} />
+                {selectedProject?.id === project.id && <ExperienceGallery key={project.id} images={project.images} title={project.title} loading="eager" />}
                 <p className="mt-4 text-center text-[13px] leading-6 text-slate-600">{project.images.length} vues du projet · Cliquez sur une image pour l’agrandir.</p>
               </div>
             </div>

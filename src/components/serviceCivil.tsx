@@ -1,5 +1,5 @@
-﻿import { useLayoutEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+﻿import { useEffect, useLayoutEffect, useRef } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { civilServices } from '../data/civilServices'
@@ -8,30 +8,61 @@ import StructureCarousel from './StructureCarousel'
 import ServiceIcon from './ServiceIcon'
 import OptimizedImage from './OptimizedImage'
 import './Services.css'
+import './Civil.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const containerClass = 'mx-auto w-full max-w-[1336px] px-5 sm:px-8 lg:px-12'
 const eyebrowClass = 'mb-4 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#10518c] before:h-px before:w-7 before:bg-current'
 const symbolClass = 'inline-flex size-12 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-[#edf4fc] text-[#10518c]'
+const interventionIcons = ['drafting', 'building', 'layers', 'shield', 'building', 'document', 'document', 'users'] as const
 
-function ServiceSection({ service }: { service: CivilService }) {
+function ServiceSection({ service, active }: { service: CivilService; active: boolean }) {
   return (
     <section
       id={service.id}
+      hidden={!active}
       aria-labelledby={`${service.id}-title`}
-      className={`scroll-mt-32 border-b border-slate-200/70 py-12 sm:py-16 lg:py-20 ${service.id === 'thermique' ? 'bg-[#f5f7fb]' : 'bg-white'}`}
+      className={`civil-service-section border-b border-slate-200/70 py-12 sm:py-16 lg:py-20 ${service.id === 'thermique' ? 'bg-[#f5f7fb]' : 'bg-white'}`}
     >
       <div className={containerClass}>
         <header data-civil-reveal className="mb-8 max-w-4xl sm:mb-11">
           <p className={eyebrowClass}>{service.number} / {service.subtitle}</p>
-          <h2 id={`${service.id}-title`} className="max-w-3xl text-[28px] leading-[1.2] font-semibold tracking-[-0.035em] text-[#15191f] sm:text-4xl">
+          <h2 id={`${service.id}-title`} tabIndex={-1} className="max-w-3xl text-[28px] leading-[1.2] font-semibold tracking-[-0.035em] text-[#15191f] focus:outline-none sm:text-4xl">
             {service.title}
           </h2>
           <div className="mt-5 space-y-3 text-[15px] leading-[1.8] text-slate-600 sm:text-base">
-            {service.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {(service.id === 'structures' ? service.introduction.slice(0, 1) : service.introduction).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </header>
+
+        {service.id === 'structures' && (
+          <div className="mb-10 grid items-center gap-8 sm:mb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
+            <div data-civil-reveal className="min-w-0">
+              {active && <StructureCarousel />}
+            </div>
+            <div data-civil-reveal className="min-w-0 space-y-5 text-[15px] leading-[1.8] text-slate-600 sm:text-base">
+              {service.introduction.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </div>
+        )}
+
+        {service.interventions && (
+          <div data-civil-reveal className="civil-interventions">
+            <div className="civil-interventions__heading">
+              <h3 id={`${service.id}-interventions-title`}>Nos domaines d’intervention</h3>
+              <p>Conception, dimensionnement et suivi d’exécution.</p>
+            </div>
+            <ul aria-labelledby={`${service.id}-interventions-title`} className="civil-interventions__list">
+              {service.interventions.map((intervention, index) => (
+                <li key={intervention}>
+                  <span className="civil-interventions__icon"><ServiceIcon name={interventionIcons[index] ?? 'check'} /></span>
+                  <span>{intervention}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className={`grid items-start gap-8 lg:gap-14 ${service.image ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]' : ''}`}>
           {service.image && (
@@ -73,11 +104,6 @@ function ServiceSection({ service }: { service: CivilService }) {
             </ul>
           </div>
 
-          {service.id === 'structures' && (
-            <div data-civil-reveal className="mx-auto w-full max-w-3xl">
-              <StructureCarousel />
-            </div>
-          )}
         </div>
 
         <aside data-civil-reveal aria-label={`${service.commitment.title} : ${service.navTitle}`} className="mt-10 grid gap-5 rounded-xl border border-[#dce7f3] bg-[#eef4fb] p-6 sm:mt-12 sm:p-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,2fr)] lg:gap-10">
@@ -100,7 +126,13 @@ function ServiceSection({ service }: { service: CivilService }) {
 }
 
 function ServiceCivil() {
+  const { hash } = useLocation()
+  const activeService = civilServices.find((service) => hash === `#${service.id}`) ?? civilServices[0]
+  const activeIndex = civilServices.indexOf(activeService)
+  const previousService = civilServices[activeIndex - 1]
+  const nextService = civilServices[activeIndex + 1]
   const page = useRef<HTMLDivElement>(null)
+  const previousId = useRef(activeService.id)
 
   useLayoutEffect(() => {
     if (!page.current) return
@@ -108,6 +140,15 @@ function ServiceCivil() {
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('[data-civil-intro]', { y: 18, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power2.out', clearProps: 'opacity,transform' })
+    }, scope)
+    return () => media.revert()
+  }, [])
+
+  useLayoutEffect(() => {
+    const scope = page.current?.querySelector<HTMLElement>(`#${activeService.id}`)
+    if (!scope) return
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.utils.toArray<HTMLElement>('[data-civil-reveal]', scope).forEach((element) => {
         gsap.from(element, {
           y: 22, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'opacity,transform',
@@ -116,12 +157,16 @@ function ServiceCivil() {
       })
     }, scope)
     return () => media.revert()
-  }, [])
+  }, [activeService.id])
 
-
+  useEffect(() => {
+    if (previousId.current === activeService.id) return
+    previousId.current = activeService.id
+    document.getElementById(`${activeService.id}-title`)?.focus({ preventScroll: true })
+  }, [activeService.id])
 
   return (
-    <div ref={page} className="bg-white">
+    <div ref={page} className="civil-page bg-white">
       <header className="overflow-hidden bg-[#0b1828] bg-[radial-gradient(ellipse_at_top_right,#153f64,transparent_65%)] pt-6 pb-12 text-white sm:pb-16">
         <div className={containerClass}>
     
@@ -137,14 +182,29 @@ function ServiceCivil() {
       </header>
 
       <nav className="electrical-navigation civil-navigation" aria-label="Domaines du génie civil">
-        <div className="services-container electrical-navigation__links">
+        <div className="services-container electrical-navigation__links civil-navigation__links">
           {civilServices.map((service) => (
-            <a key={service.id} href={`#${service.id}`}>{service.navTitle}</a>
+            <Link key={service.id} to={`/services/civil#${service.id}`} aria-current={activeService.id === service.id ? 'location' : undefined}>
+              <ServiceIcon name={service.icon} />{service.navTitle}
+            </Link>
           ))}
         </div>
       </nav>
 
-      {civilServices.map((service) => <ServiceSection key={service.id} service={service} />)}
+      {civilServices.map((service) => <ServiceSection key={service.id} service={service} active={activeService.id === service.id} />)}
+
+      <nav className="civil-pager" aria-label="Poursuivre la découverte du génie civil">
+        <div className={`${containerClass} civil-pager__links`}>
+          <Link className="civil-pager__link" to={previousService ? `/services/civil#${previousService.id}` : '/services'}>
+            <ServiceIcon name="arrow-left" />
+            <span><span className="civil-pager__label">{previousService ? 'Domaine précédent' : 'Toutes nos expertises'}</span><strong>{previousService?.navTitle ?? 'Nos services'}</strong></span>
+          </Link>
+          <Link className="civil-pager__link civil-pager__link--next" to={nextService ? `/services/civil#${nextService.id}` : '/contact'}>
+            <span><span className="civil-pager__label">{nextService ? 'Domaine suivant' : 'Parlons de votre projet'}</span><strong>{nextService?.navTitle ?? 'Nous contacter'}</strong></span>
+            <ServiceIcon name="arrow-right" />
+          </Link>
+        </div>
+      </nav>
 
       <footer className="bg-[#0b1828] py-10 text-white sm:py-12">
         <div className={`${containerClass} flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between`}>

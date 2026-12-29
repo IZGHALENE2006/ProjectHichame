@@ -246,7 +246,7 @@ function Home() {
         <section ref={projectSection} className="home-project" aria-labelledby="home-project-title">
           <div className="home-container home-project__layout">
             <div className="home-project__copy">
-              <p className="home-eyebrow">Nos expériences</p>
+              <p className="home-eyebrow">Nos réalisations</p>
               <h2 id="home-project-title">{featuredProject.title}</h2>
               <p className="home-project__description">{featuredProject.description}</p>
               <dl className="home-project__facts">

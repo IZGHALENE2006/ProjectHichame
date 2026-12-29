@@ -15,7 +15,7 @@ const pageNames: Record<string, string> = {
   '/services': 'Nos services',
   '/services/civil': 'Génie civil',
   '/services/electrique': 'Génie électrique',
-  '/experiences': 'Nos expériences',
+  '/experiences': 'Nos réalisations',
   '/contact': 'Contact',
   '/recrutement': 'Recrutement',
 }

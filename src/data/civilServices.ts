@@ -17,6 +17,7 @@ export type CivilService = {
   icon: 'building' | 'thermometer' | 'sound'
   title: string
   introduction: string[]
+  interventions?: string[]
   prestations: { title: string; description: string }[]
   image?: { src: string; alt: string; caption: string }
   commitment: { title: string; paragraphs: string[]; ambition?: string }
@@ -25,10 +26,21 @@ export type CivilService = {
 export const civilServices: CivilService[] = [
   {
     id: 'structures', number: '01', navTitle: 'Structures', subtitle: 'Stabilité & durabilité', icon: 'building',
-    title: 'Calcul de structure et plans de béton armé',
+    title: 'Ingénierie des structures',
     introduction: [
-      'Avant d’ajouter un étage à un bâtiment, l’étude de surélévation permet de vérifier si la structure existante peut supporter les charges supplémentaires et d’identifier les éventuels renforcements nécessaires.',
-      'Pour une construction neuve ou une extension, nous réalisons le calcul de structure en béton armé et dimensionnons également les éléments porteurs en acier ou en bois. Nous préparons les plans de coffrage et de ferraillage ainsi que les plans d’exécution adaptés à chaque ouvrage.',
+      'Notre bureau d’études techniques spécialisé en ingénierie des structures accompagne les maîtres d’ouvrage, architectes et professionnels du bâtiment à chaque étape de leurs projets, de la conception initiale jusqu’au suivi et à la réception des travaux.',
+      'Nous assurons la réalisation des études de structures en béton armé, charpentes métalliques et structures en bois, comprenant le dimensionnement, les calculs de stabilité, la vérification de la sécurité structurelle ainsi que l’élaboration des plans de coffrage et de ferraillage et des plans d’exécution.',
+      'Grâce à notre expertise technique et à notre approche rigoureuse, nous intervenons sur des projets résidentiels, tertiaires et industriels, en proposant des solutions fiables, optimisées et conformes aux exigences techniques et réglementaires.',
+    ],
+    interventions: [
+      'Élaboration des études de conception structurelle aux différentes phases APS, APD et DCE',
+      'Calcul et dimensionnement des structures',
+      'Modélisation et analyse structurelle 3D',
+      'Descente de charges et calculs de stabilité au vent et aux actions sismiques',
+      'Études et dimensionnement des fondations',
+      ' Élaboration des plans d’exécution pour l’ensemble des phases d’études ',
+      'Établissement du Cahier des Prescriptions Spéciales (CPS) et des documents techniques relatifs au lot gros œuvre et à la structure',
+      'Assistance technique et suivi d’exécution',
     ],
     prestations: [
       { title: 'Études et calculs de structures', description: 'Analyse statique, dimensionnement et vérification de la stabilité des ouvrages.' },

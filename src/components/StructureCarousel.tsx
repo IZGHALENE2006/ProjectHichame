@@ -5,7 +5,7 @@ import ServiceIcon from './ServiceIcon'
 import OptimizedImage from './OptimizedImage'
 import { useAdjacentImagePreload } from '../hooks/useAdjacentImagePreload'
 
-const displaySizes = '(min-width: 1280px) 695px, (min-width: 1024px) 55vw, calc(100vw - 40px)'
+const displaySizes = '(min-width: 1336px) 564px, (min-width: 1024px) calc(48vw - 72px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)'
 
 const controlClass = 'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#10518c] transition-colors hover:border-[#10518c] hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10518c] motion-reduce:transition-none'
 

@@ -6,7 +6,7 @@ import OptimizedImage from './OptimizedImage'
 const navigation = [
   { label: 'Accueil', to: '/' },
   { label: 'Nos services', to: '/services' },
-  { label: 'Nos expériences', to: '/experiences' },
+  { label: 'Nos réalisations', to: '/experiences' },
   { label: 'Génie civil', to: '/services/civil' },
   { label: 'Génie électrique', to: '/services/electrique' },
   { label: 'Recrutement', to: '/recrutement' },
