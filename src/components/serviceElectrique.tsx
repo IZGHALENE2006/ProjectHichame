@@ -53,7 +53,6 @@ function ServiceElectrique() {
     <div className="electrical-page">
       <header className="electrical-hero">
         <div className="services-container">
-  
           <div className="electrical-hero__inner">
             <div className="electrical-hero__copy">
               <p className="services-eyebrow services-eyebrow--light">Génie électrique</p>
@@ -62,20 +61,6 @@ function ServiceElectrique() {
                 Notre bureau d’études électriques dimensionne l’alimentation et l’éclairage
                 des bâtiments au Maroc, ainsi que leurs réseaux de communication et de sécurité.
               </p>
-            </div>
-            <div className="electrical-hero__domains">
-              <a href="#courant-fort" className="electrical-domain">
-                <ServiceIcon name="bolt" />
-                <strong>CFO</strong>
-                <span>Puissance & distribution</span>
-                <span className="electrical-domain__link">Courant fort <ServiceIcon name="arrow-right" /></span>
-              </a>
-              <a href="#courant-faible" className="electrical-domain">
-                <ServiceIcon name="network" />
-                <strong>CFA</strong>
-                <span>Communication & sécurité</span>
-                <span className="electrical-domain__link">Courant faible <ServiceIcon name="arrow-right" /></span>
-              </a>
             </div>
           </div>
         </div>

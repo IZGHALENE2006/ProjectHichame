@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const containerClass = 'mx-auto w-full max-w-[1336px] px-5 sm:px-8 lg:px-12'
 // Keep the listing image preload in generate-static-pages.mjs in sync.
-const cardSizes = '(min-width: 1336px) 604px, (min-width: 1024px) calc(50vw - 64px), (min-width: 768px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)'
+const cardSizes = '(min-width: 1336px) 392px, (min-width: 1024px) calc((100vw - 160px) / 3), (min-width: 768px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)'
 
 function NousExp() {
   const { hash } = useLocation()
@@ -55,12 +55,11 @@ function NousExp() {
       <header className="relative isolate overflow-hidden bg-[#0b1828] py-12 text-white sm:py-16 lg:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#1a527d,transparent_65%)]" />
         <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-16 -z-10 size-[440px] rotate-12 rounded-[56px] border border-[#8dc8ff]/10 shadow-[0_0_0_48px_rgba(141,200,255,0.025),0_0_0_96px_rgba(141,200,255,0.025)]" />
-        <div className={`${containerClass} grid items-end gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
+        <div className={containerClass}>
           <div>
             <p data-experience-intro className="mb-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.18em] text-[#a9d5ff] uppercase before:h-px before:w-7 before:bg-current">Études & références</p>
             <h1 data-experience-intro className="text-balance text-[42px] leading-[1.08] font-semibold tracking-[-0.045em] sm:text-6xl lg:text-[68px]">Nos <span className="text-[#8dc8ff]">réalisations</span></h1>
           </div>
-          <p data-experience-intro className="max-w-lg text-sm leading-7 text-[#c0d3e5] sm:text-base sm:leading-8">Découvrez nos études de faisabilité et de structure. Sélectionnez un projet pour consulter sa présentation, ses plans et ses vues de calcul.</p>
         </div>
       </header>
 
@@ -70,7 +69,7 @@ function NousExp() {
             <article key={project.id} data-experience-reveal className="realization-card">
               <Link id={`${project.id}-card-link`} to={`/experiences#${project.id}`} className="realization-card__link" aria-labelledby={`${project.id}-card-title`}>
                 <div className="realization-card__visual">
-                  {!selectedProject && <OptimizedImage src={project.images[0].src} alt={project.images[0].alt} width={project.images[0].width} height={project.images[0].height} sizes={cardSizes} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} className="realization-card__image" />}
+                  {!selectedProject && <OptimizedImage src={(project.coverImage ?? project.images[0]).src} alt={(project.coverImage ?? project.images[0]).alt} width={(project.coverImage ?? project.images[0]).width} height={(project.coverImage ?? project.images[0]).height} sizes={cardSizes} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} className="realization-card__image" />}
                 </div>
                 <div className="realization-card__body">
                   <p className="realization-card__category">{project.category}</p>
@@ -100,11 +99,11 @@ function NousExp() {
                 <p className="mt-5 max-w-lg text-[15px] leading-[1.8] text-slate-600 sm:mt-6 sm:text-base">{project.description}</p>
 
                 <dl className="mt-7 grid grid-cols-[0.85fr_1.15fr] gap-4 border-y border-[#dce5ef] py-6 sm:mt-8">
-                  <div>
+                  {project.keyFigure && <div>
                     <dt className="mb-2 text-[10px] font-semibold tracking-[0.1em] text-slate-500 uppercase">{project.keyFigure.label}</dt>
                     <dd className="text-[28px] leading-tight font-semibold tracking-tight text-[#10518c] sm:text-[34px]">{project.keyFigure.value}</dd>
-                  </div>
-                  <div className="border-l border-[#dce5ef] pl-4 sm:pl-6">
+                  </div>}
+                  <div className={project.keyFigure ? 'border-l border-[#dce5ef] pl-4 sm:pl-6' : 'col-span-2'}>
                     <dt className="mb-2 text-[10px] font-semibold tracking-[0.1em] text-slate-500 uppercase">Type de projet</dt>
                     <dd className="text-sm leading-6 font-medium text-slate-800">{project.projectType}<br /><span className="font-normal text-slate-500">{project.building}</span></dd>
                   </div>

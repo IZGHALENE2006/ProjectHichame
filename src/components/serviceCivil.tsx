@@ -154,10 +154,10 @@ function ServiceCivil() {
       <header className="overflow-hidden bg-[#0b1828] bg-[radial-gradient(ellipse_at_top_right,#153f64,transparent_65%)] pt-6 pb-12 text-white sm:pb-16">
         <div className={containerClass}>
     
-          <div className="pt-9 sm:pt-12">
-            <p data-civil-intro className="mb-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.17em] text-[#9acbfa] uppercase before:h-px before:w-7 before:bg-current">Structures et isolation du bâtiment</p>
+          <div className="pt-9 text-center sm:pt-12">
+            <p data-civil-intro className="mb-5 flex items-center justify-center gap-3 text-[10px] font-semibold tracking-[0.17em] text-[#9acbfa] uppercase before:h-px before:w-7 before:bg-current">Structures et isolation du bâtiment</p>
             <h1 data-civil-intro className="text-[42px] leading-[1.1] font-semibold tracking-[-0.045em] sm:text-6xl">Études de <span className="text-[#8dc8ff]">génie civil</span></h1>
-            <p data-civil-intro className="mt-6 max-w-2xl text-[15px] leading-[1.9] text-[#b9c9db] sm:text-base">
+            <p data-civil-intro className="mx-auto mt-6 max-w-2xl text-[15px] leading-[1.9] text-[#b9c9db] sm:text-base">
               Pour construire, agrandir ou rénover un bâtiment au Maroc, notre bureau d’études
               en génie civil étudie sa structure et son isolation thermique et acoustique.
             </p>

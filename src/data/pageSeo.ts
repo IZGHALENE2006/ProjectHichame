@@ -27,7 +27,7 @@ export const pageSeo: Record<string, PageSeo> = {
   '/experiences': {
     title: 'Nos réalisations : études de structure',
     description:
-      'Découvrez nos études de structure : toiture photovoltaïque de 50 kWc et hangar d’environ 1 996 m² à Aïn Jawhara, commune de Tiflet, province de Khémisset.',
+      'Découvrez nos réalisations en génie civil et électrique : études de structure, toiture photovoltaïque et éclairage intérieur d’un hangar industriel.',
   },
   '/contact': {
     title: 'Contact et demande de devis',

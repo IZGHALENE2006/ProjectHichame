@@ -11,29 +11,39 @@ const civilSections = [
   { id: 'acoustique', label: 'Acoustique' },
 ] as const
 
+const electricalSections = [
+  { id: 'courant-fort', label: 'Courant fort' },
+  { id: 'courant-faible', label: 'Courant faible' },
+] as const
+
 function Navbar() {
   const { pathname, hash } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
-  const [civilOpen, setCivilOpen] = useState(false)
+  const [expandedService, setExpandedService] = useState<'civil' | 'electrique' | null>(null)
+  const civilOpen = expandedService === 'civil'
+  const electricalOpen = expandedService === 'electrique'
   const header = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   const servicesButton = useRef<HTMLButtonElement>(null)
   const servicesMenu = useRef<HTMLUListElement>(null)
   const civilButton = useRef<HTMLButtonElement>(null)
   const civilMenu = useRef<HTMLUListElement>(null)
+  const electricalButton = useRef<HTMLButtonElement>(null)
+  const electricalMenu = useRef<HTMLUListElement>(null)
   const isCivilPage = pathname.replace(/\/+$/, '') === '/services/civil'
+  const isElectricalPage = pathname.replace(/\/+$/, '') === '/services/electrique'
   const activeCivilSection = civilSections.find((section) => hash === `#${section.id}`)?.id ?? 'structures'
 
   function closeNavigation() {
     setMenuOpen(false)
     setServicesOpen(false)
-    setCivilOpen(false)
+    setExpandedService(null)
   }
 
   function closeServices() {
     setServicesOpen(false)
-    setCivilOpen(false)
+    setExpandedService(null)
   }
 
   function openServicesWithKeyboard(event: ReactKeyboardEvent<HTMLDivElement>) {
@@ -45,13 +55,14 @@ function Navbar() {
     })
   }
 
-  function openCivilWithKeyboard(event: ReactKeyboardEvent<HTMLDivElement>) {
+  function openDomainWithKeyboard(event: ReactKeyboardEvent<HTMLDivElement>, service: 'civil' | 'electrique') {
     if (event.key !== 'ArrowDown') return
     event.preventDefault()
     event.stopPropagation()
-    setCivilOpen(true)
+    setExpandedService(service)
     window.requestAnimationFrame(() => {
-      if (!civilMenu.current?.closest('[hidden]')) civilMenu.current?.querySelector('a')?.focus()
+      const domainMenu = service === 'civil' ? civilMenu.current : electricalMenu.current
+      if (!domainMenu?.closest('[hidden]')) domainMenu?.querySelector('a')?.focus()
     })
   }
 
@@ -61,19 +72,20 @@ function Navbar() {
       if (!header.current?.contains(event.target as Node)) {
         setMenuOpen(false)
         setServicesOpen(false)
-        setCivilOpen(false)
+        setExpandedService(null)
       }
     }
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
         event.stopPropagation()
-        if (civilOpen) {
-          setCivilOpen(false)
-          civilButton.current?.focus()
+        if (expandedService) {
+          setExpandedService(null)
+          const domainButton = expandedService === 'civil' ? civilButton.current : electricalButton.current
+          domainButton?.focus()
         } else if (servicesOpen) {
           setServicesOpen(false)
-          setCivilOpen(false)
+          setExpandedService(null)
           servicesButton.current?.focus()
         } else {
           setMenuOpen(false)
@@ -84,7 +96,7 @@ function Navbar() {
     const desktop = window.matchMedia('(min-width: 1024px)')
     const closeOnDesktop = () => {
       setServicesOpen(false)
-      setCivilOpen(false)
+      setExpandedService(null)
       if (desktop.matches) setMenuOpen(false)
     }
     document.addEventListener('pointerdown', closeOutside)
@@ -95,7 +107,7 @@ function Navbar() {
       document.removeEventListener('keydown', closeOnEscape)
       desktop.removeEventListener('change', closeOnDesktop)
     }
-  }, [menuOpen, servicesOpen, civilOpen])
+  }, [menuOpen, servicesOpen, expandedService])
 
   return (
     <header ref={header} className="site-header">
@@ -154,7 +166,7 @@ function Navbar() {
                 aria-label={servicesOpen ? 'Masquer les services' : 'Afficher les services'}
                 aria-expanded={servicesOpen}
                 aria-controls="navbar-services-menu"
-                onClick={() => { setServicesOpen((open) => !open); setCivilOpen(false) }}
+                onClick={() => { setServicesOpen((open) => !open); setExpandedService(null) }}
               >
                 <span className="navbar__chevron" aria-hidden="true" />
               </button>
@@ -162,7 +174,7 @@ function Navbar() {
             <div className="navbar__submenu-panel" hidden={!servicesOpen}>
               <ul ref={servicesMenu} id="navbar-services-menu" className="navbar__submenu" aria-label="Nos services">
                 <li>
-                  <div className="navbar__civil-row" onKeyDown={openCivilWithKeyboard}>
+                  <div className="navbar__domain-row" onKeyDown={(event) => openDomainWithKeyboard(event, 'civil')}>
                     <NavLink className="navbar__submenu-link" to="/services/civil" onClick={closeNavigation}>
                       Génie civil
                     </NavLink>
@@ -173,12 +185,12 @@ function Navbar() {
                       aria-label={civilOpen ? 'Masquer les domaines du génie civil' : 'Afficher les domaines du génie civil'}
                       aria-expanded={civilOpen}
                       aria-controls="navbar-civil-menu"
-                      onClick={() => setCivilOpen((open) => !open)}
+                      onClick={() => setExpandedService((service) => service === 'civil' ? null : 'civil')}
                     >
                       <span className="navbar__chevron" aria-hidden="true" />
                     </button>
                   </div>
-                  <ul ref={civilMenu} id="navbar-civil-menu" className="navbar__civil-sections" aria-label="Domaines du génie civil" hidden={!civilOpen}>
+                  <ul ref={civilMenu} id="navbar-civil-menu" className="navbar__domain-sections" aria-label="Domaines du génie civil" hidden={!civilOpen}>
                     {civilSections.map((section) => (
                       <li key={section.id}>
                         <Link
@@ -194,9 +206,36 @@ function Navbar() {
                   </ul>
                 </li>
                 <li>
-                  <NavLink className="navbar__submenu-link" to="/services/electrique" onClick={closeNavigation}>
-                    Génie électrique
-                  </NavLink>
+                  <div className="navbar__domain-row" onKeyDown={(event) => openDomainWithKeyboard(event, 'electrique')}>
+                    <NavLink className="navbar__submenu-link" to="/services/electrique" onClick={closeNavigation}>
+                      Génie électrique
+                    </NavLink>
+                    <button
+                      ref={electricalButton}
+                      type="button"
+                      className="navbar__submenu-toggle"
+                      aria-label={electricalOpen ? 'Masquer les domaines du génie électrique' : 'Afficher les domaines du génie électrique'}
+                      aria-expanded={electricalOpen}
+                      aria-controls="navbar-electrical-menu"
+                      onClick={() => setExpandedService((service) => service === 'electrique' ? null : 'electrique')}
+                    >
+                      <span className="navbar__chevron" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <ul ref={electricalMenu} id="navbar-electrical-menu" className="navbar__domain-sections" aria-label="Domaines du génie électrique" hidden={!electricalOpen}>
+                    {electricalSections.map((section) => (
+                      <li key={section.id}>
+                        <Link
+                          className="navbar__submenu-link navbar__section-link"
+                          to={`/services/electrique#${section.id}`}
+                          aria-current={isElectricalPage && hash === `#${section.id}` ? 'location' : undefined}
+                          onClick={closeNavigation}
+                        >
+                          {section.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               </ul>
             </div>

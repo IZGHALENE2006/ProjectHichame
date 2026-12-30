@@ -1,6 +1,6 @@
 .realization-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
 }
 
@@ -63,7 +63,7 @@
 
 .realization-card h2 {
   margin: 0 0 28px;
-  font-size: 27px;
+  font-size: clamp(21px, 1.7vw, 25px);
   font-weight: 650;
   line-height: 1.3;
   letter-spacing: -0.025em;
@@ -122,6 +122,12 @@
 .realization-back:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+@media (max-width: 1023px) {
+  .realization-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 767px) {

@@ -12,7 +12,8 @@ export interface ExperienceProject {
   title: string
   category: string
   description: string
-  keyFigure: { label: string; value: string }
+  coverImage?: ExperienceImage
+  keyFigure?: { label: string; value: string }
   projectType: string
   building: string
   location?: string
@@ -24,9 +25,9 @@ export interface ExperienceProject {
 export const experienceProjects: ExperienceProject[] = [
   {
     id: 'photovoltaique-50-kwc',
-    title: 'Toiture photovoltaïque de 50 kWc',
+    title: 'Étude de génie civil – Étude de stabilité',
     category: 'Génie civil · Photovoltaïque',
-    description: 'Le bureau a modélisé la structure existante et étudié les charges liées aux panneaux solaires. Les notes de calcul servent à évaluer la faisabilité du projet.',
+    description: 'Réalisation d’une étude de stabilité structurelle d’une toiture existante destinée à accueillir une installation photovoltaïque de 50 kWc. Évaluation de la capacité portante de la structure et vérification de sa résistance aux charges permanentes et aux sollicitations climatiques. Établissement des conclusions techniques afin de garantir la sécurité et la stabilité de la toiture avant l’installation des équipements photovoltaïques.',
     keyFigure: { label: 'Puissance totale', value: '50 kWc' },
     projectType: 'Installation photovoltaïque',
     building: 'Bâtiment existant',
@@ -44,6 +45,7 @@ export const experienceProjects: ExperienceProject[] = [
     title: 'ÉTUDE DE GÉNIE CIVIL ET DE STRUCTURE',
     category: 'Génie civil · Étude de structure',
     description: 'Étude technique et structurelle pour la construction d’un hangar industriel à charpente métallique d’environ 1 996 m², situé à Aïn Jawhara, commune de Tiflet, province de Khémisset.',
+    coverImage: { src: '/imageProject2/phto_card .jpeg', title: 'Vue du hangar', shortTitle: 'Le projet', alt: 'Vue extérieure d’un hangar industriel.', width: 1600, height: 900 },
     keyFigure: { label: 'Superficie (environ)', value: '1 996 m²' },
     projectType: 'Construction d’un hangar',
     building: 'Charpente métallique',
@@ -58,6 +60,26 @@ export const experienceProjects: ExperienceProject[] = [
       { src: '/imageProject2/6.jpeg', title: 'Charpente métallique', shortTitle: 'Ossature', alt: 'Vue en perspective des portiques et des contreventements de la charpente métallique du hangar.', width: 881, height: 480 },
       { src: '/imageProject2/7.jpeg', title: 'Résultats du modèle de calcul', shortTitle: 'Calculs', alt: 'Résultats numériques représentés sur le modèle de calcul de la structure du hangar.', width: 1026, height: 614 },
       { src: '/imageProject2/8.jpeg', title: 'Coupe d’un portique', shortTitle: 'Portique', alt: 'Dessin d’un portique du hangar montrant les poteaux, les éléments de toiture et leurs repères.', width: 750, height: 383 },
+    ],
+  },
+  {
+    id: 'eclairage-interieur-hangar',
+    title: 'Étude de génie électrique – Étude d’éclairage intérieur d’un hangar industriel',
+    category: 'Génie électrique · Éclairage intérieur',
+    description: 'Réalisation d’une étude photométrique pour la conception et l’optimisation du système d’éclairage intérieur d’un hangar industriel, conformément aux exigences techniques et aux normes en vigueur.',
+    coverImage: { src: '/image_project3/photo_card.jpeg', title: 'Vue du hangar', shortTitle: 'Le projet', alt: 'Vue extérieure d’un hangar industriel.', width: 1600, height: 900 },
+    projectType: 'Hangar industriel',
+    building: 'Éclairage intérieur',
+    missions: ['Étude photométrique de l’éclairage intérieur'],
+    images: [
+      { src: '/image_project3/1.jpeg', title: 'Plan photométrique et courbes d’éclairement', shortTitle: 'Plan', alt: 'Plan photométrique du hangar avec courbes d’éclairement.', width: 1600, height: 835 },
+      { src: '/image_project3/2.jpeg', title: 'Implantation des luminaires en 3D', shortTitle: 'Implantation', alt: 'Vue 3D de l’implantation des luminaires dans le hangar.', width: 1599, height: 833 },
+      { src: '/image_project3/3.jpeg', title: 'Vue intérieure de l’éclairage', shortTitle: 'Intérieur', alt: 'Vue 3D de l’éclairage intérieur du hangar.', width: 1600, height: 837 },
+      { src: '/image_project3/4.jpeg', title: 'Simulation de l’éclairement', shortTitle: 'Simulation', alt: 'Simulation de l’éclairement intérieur représentée en fausses couleurs.', width: 1600, height: 838 },
+      { src: '/image_project3/5.jpeg', title: 'Plan d’implantation des luminaires', shortTitle: 'Luminaires', alt: 'Plan d’implantation des luminaires du hangar.', width: 540, height: 496 },
+      { src: '/image_project3/6.jpeg', title: 'Récapitulatif de l’étude', shortTitle: 'Étude', alt: 'Récapitulatif de l’étude d’éclairage et plan utile.', width: 606, height: 707 },
+      { src: '/image_project3/7.jpeg', title: 'Répartition de l’éclairement', shortTitle: 'Éclairement', alt: 'Carte en fausses couleurs et maillage des valeurs d’éclairement.', width: 606, height: 707 },
+      { src: '/image_project3/8.jpeg', title: 'Plan et courbes isophotes', shortTitle: 'Isophotes', alt: 'Plan utile et courbes isophotes de l’étude photométrique.', width: 606, height: 707 },
     ],
   },
 ]

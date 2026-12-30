@@ -180,6 +180,74 @@ export const optimizedImages: Record<string, OptimizedImageSource> = {
     "src": "/images_Statique/img8.gif",
     "width": 851,
     "height": 579
+  },
+  "/imageProject2/phto_card .jpeg": {
+    "src": "/optimized/cover-hangar-1600.webp",
+    "srcSet": "/optimized/cover-hangar-480.webp 480w, /optimized/cover-hangar-960.webp 960w, /optimized/cover-hangar-1600.webp 1600w",
+    "width": 1600,
+    "height": 900
+  },
+  "/image_project3/photo_card.jpeg": {
+    "src": "/optimized/cover-eclairage-1600.webp",
+    "srcSet": "/optimized/cover-eclairage-480.webp 480w, /optimized/cover-eclairage-960.webp 960w, /optimized/cover-eclairage-1600.webp 1600w",
+    "width": 1600,
+    "height": 900
+  },
+  "/image_project3/1.jpeg": {
+    "src": "/optimized/experience-eclairage-1-1600.webp",
+    "srcSet": "/optimized/experience-eclairage-1-480.webp 480w, /optimized/experience-eclairage-1-960.webp 960w, /optimized/experience-eclairage-1-1600.webp 1600w",
+    "width": 1600,
+    "height": 835,
+    "thumbnail": "/optimized/experience-eclairage-1-thumb.webp"
+  },
+  "/image_project3/2.jpeg": {
+    "src": "/optimized/experience-eclairage-2-1599.webp",
+    "srcSet": "/optimized/experience-eclairage-2-480.webp 480w, /optimized/experience-eclairage-2-960.webp 960w, /optimized/experience-eclairage-2-1599.webp 1599w",
+    "width": 1599,
+    "height": 833,
+    "thumbnail": "/optimized/experience-eclairage-2-thumb.webp"
+  },
+  "/image_project3/3.jpeg": {
+    "src": "/optimized/experience-eclairage-3-1600.webp",
+    "srcSet": "/optimized/experience-eclairage-3-480.webp 480w, /optimized/experience-eclairage-3-960.webp 960w, /optimized/experience-eclairage-3-1600.webp 1600w",
+    "width": 1600,
+    "height": 837,
+    "thumbnail": "/optimized/experience-eclairage-3-thumb.webp"
+  },
+  "/image_project3/4.jpeg": {
+    "src": "/optimized/experience-eclairage-4-1600.webp",
+    "srcSet": "/optimized/experience-eclairage-4-480.webp 480w, /optimized/experience-eclairage-4-960.webp 960w, /optimized/experience-eclairage-4-1600.webp 1600w",
+    "width": 1600,
+    "height": 838,
+    "thumbnail": "/optimized/experience-eclairage-4-thumb.webp"
+  },
+  "/image_project3/5.jpeg": {
+    "src": "/optimized/experience-eclairage-5-540.webp",
+    "srcSet": "/optimized/experience-eclairage-5-480.webp 480w, /optimized/experience-eclairage-5-540.webp 540w",
+    "width": 540,
+    "height": 496,
+    "thumbnail": "/optimized/experience-eclairage-5-thumb.webp"
+  },
+  "/image_project3/6.jpeg": {
+    "src": "/optimized/experience-eclairage-6-606.webp",
+    "srcSet": "/optimized/experience-eclairage-6-480.webp 480w, /optimized/experience-eclairage-6-606.webp 606w",
+    "width": 606,
+    "height": 707,
+    "thumbnail": "/optimized/experience-eclairage-6-thumb.webp"
+  },
+  "/image_project3/7.jpeg": {
+    "src": "/optimized/experience-eclairage-7-606.webp",
+    "srcSet": "/optimized/experience-eclairage-7-480.webp 480w, /optimized/experience-eclairage-7-606.webp 606w",
+    "width": 606,
+    "height": 707,
+    "thumbnail": "/optimized/experience-eclairage-7-thumb.webp"
+  },
+  "/image_project3/8.jpeg": {
+    "src": "/optimized/experience-eclairage-8-606.webp",
+    "srcSet": "/optimized/experience-eclairage-8-480.webp 480w, /optimized/experience-eclairage-8-606.webp 606w",
+    "width": 606,
+    "height": 707,
+    "thumbnail": "/optimized/experience-eclairage-8-thumb.webp"
   }
 }
 
