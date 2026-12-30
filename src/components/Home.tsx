@@ -10,6 +10,12 @@ import OptimizedImage from './OptimizedImage'
 
 gsap.registerPlugin(ScrollTrigger)
 
+function HighlightWords({ text }: { text: string }) {
+  return text.split(/(\s+)/).map((part, index) => (
+    /^\s+$/.test(part) ? part : <span className="home-hero__word" key={index}>{part}</span>
+  ))
+}
+
 const cards = [
   {
     icon: 'drafting',
@@ -172,13 +178,13 @@ function Home() {
             </span>
           </p>
           <h1 id="home-title">
-            Bureau d’études<br />{' '}
-            <span className="home-hero__accent-mask"><span className="home-hero__accent">en génie civil et électrique</span></span>
+            <HighlightWords text="L’ingénierie au service" /><br />{' '}
+            <span className="home-hero__accent-mask"><span className="home-hero__accent"><HighlightWords text="de vos projets" /></span></span>
           </h1>
-          <p className="home-hero__description text-pretty">
-            L’ingénierie au service de vos projets.<br />
-            Bureau d’études techniques basé à Témara : études de structure et plans électriques au Maroc.
-          </p>
+          <div className="home-hero__description text-pretty">
+            <p><HighlightWords text="Spécialisés dans l’ingénierie du bâtiment et des infrastructures. Nous intervenons dans les domaines du génie civil, des études structurelles et du génie électrique, en assurant la conception, le dimensionnement et l’optimisation des solutions techniques." /></p>
+            <p><HighlightWords text="Nous mettons notre savoir-faire et notre rigueur au service de projets exigeant qualité, fiabilité, performance et maîtrise technique, partout au Maroc." /></p>
+          </div>
           <div className="home-hero__actions">
             <Link className="home-hero__link home-hero__link--primary" to="/services">
               Découvrir nos services
