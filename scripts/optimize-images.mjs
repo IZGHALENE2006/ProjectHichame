@@ -23,6 +23,7 @@ const sources = [
   ['courant-fort', '/CourantFort.webp', [480, 960, 1536], 'diagram'],
   ['courant-faible', '/Courant Faible .webp', [480, 960, 1600], 'diagram'],
   ...[1, 2, 3, 4, 5].map(number => [`experience-${number}`, `/image_project_exprince/img${number}.png`, [480, 960], number < 4 ? 'diagram' : 'plan']),
+  ['cover-photovoltaique', '/image_project_exprince/nw_image.jpeg', [480, 960], 'photo'],
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(number => [`experience-hangar-${number}`, `/imageProject2/${number}.jpeg`, [480, 960], number === 1 ? 'photo' : 'diagram']),
   ['cover-hangar', '/imageProject2/phto_card .jpeg', [480, 960], 'photo'],
   ['cover-eclairage', '/image_project3/photo_card.jpeg', [480, 960], 'photo'],
@@ -57,7 +58,7 @@ for (const [name, source, requestedWidths, kind] of sources) {
   }
   const largest = variants.at(-1)
   images[source] = { src: largest.src, srcSet: variants.map(variant => `${variant.src} ${variant.width}w`).join(', '), width: metadata.width, height: metadata.height }
-  if (name.startsWith('experience-')) {
+  if (name.startsWith('experience-') || name === 'cover-photovoltaique') {
     const filename = `${name}-thumb.webp`
     const thumbnail = await sharp(original).resize({ width: 240, withoutEnlargement: true }).webp({ quality: 85, effort: 6 }).toBuffer()
     await writeFile(path.join(outputDirectory, filename), thumbnail)

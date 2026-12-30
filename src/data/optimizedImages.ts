@@ -8,6 +8,13 @@ export interface OptimizedImageSource {
 }
 
 export const optimizedImages: Record<string, OptimizedImageSource> = {
+  "/image_project_exprince/nw_image.jpeg": {
+    "src": "/optimized/cover-photovoltaique-1080.webp",
+    "srcSet": "/optimized/cover-photovoltaique-480.webp 480w, /optimized/cover-photovoltaique-960.webp 960w, /optimized/cover-photovoltaique-1080.webp 1080w",
+    "width": 1080,
+    "height": 505,
+    "thumbnail": "/optimized/cover-photovoltaique-thumb.webp"
+  },
   "/logo.jpeg": {
     "src": "/optimized/logo-320.webp",
     "srcSet": "/optimized/logo-160.webp 160w, /optimized/logo-320.webp 320w",

@@ -59,7 +59,7 @@ try {
       for (const dependency of chunk.imports ?? []) collect(dependency)
     }
     if (pageModules[route]) collect(pageModules[route])
-    const image = getOptimizedImage(route === '/experiences' ? '/image_project_exprince/img1.png' : '/photoAccueil.jpeg')
+    const image = getOptimizedImage(route === '/experiences' ? '/image_project_exprince/nw_image.jpeg' : '/photoAccueil.jpeg')
     if (route === '/' || route === '/contact' || route === '/experiences') {
       const sizes = route === '/experiences' ? '(min-width: 1336px) 392px, (min-width: 1024px) calc((100vw - 160px) / 3), (min-width: 768px) calc(50vw - 48px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)' : '100vw'
       const media = route === '/experiences' ? ' media="(min-width: 1024px)"' : ''
