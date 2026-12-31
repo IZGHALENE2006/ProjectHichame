@@ -122,7 +122,7 @@ function Navbar() {
             sizes="78px"
           />
           <span className="navbar__identity">
-            <span className="navbar__name"><span>H&A</span> Ingénieure</span>
+            <span className="navbar__name"><span>H&A</span> Ingenieure</span>
             <span className="navbar__tagline">Bureau d’études techniques agréé</span>
           </span>
         </Link>

@@ -108,6 +108,44 @@
   --icon-size: 21px;
 }
 
+.civil-prestations-list {
+  min-width: 0;
+}
+
+.civil-prestations-list h3 {
+  margin: 0 0 20px;
+  color: #15191f;
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.civil-prestations-list ul {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #dce5ef;
+  list-style: none;
+}
+
+.civil-prestations-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-block: 14px;
+  border-bottom: 1px solid #dce5ef;
+  color: #34465b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.civil-prestations-list .service-icon {
+  --icon-size: 18px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #10518c;
+}
+
 .civil-pager {
   padding-block: 28px;
   border-bottom: 1px solid #dce5ef;

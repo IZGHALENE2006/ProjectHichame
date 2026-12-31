@@ -63,10 +63,21 @@ export const civilServices: CivilService[] = [
   },
   {
     id: 'thermique', number: '02', navTitle: 'Thermique', subtitle: 'Confort & énergie', icon: 'thermometer',
-    title: 'Étude thermique et isolation du bâtiment',
+    title: 'Isolation thermique, conseil et efficacité énergétique',
     introduction: [
-      'L’étude thermique permet d’identifier les transferts de chaleur à travers l’enveloppe du bâtiment et de repérer les zones à isoler en priorité pour améliorer le confort intérieur.',
-      'Nous comparons les solutions d’isolation thermique des murs, des planchers et de la toiture selon le climat local et l’usage du bâtiment, afin de limiter les besoins en chauffage et en climatisation.',
+      'Nous réalisons des études techniques en isolation thermique et efficacité énergétique visant à optimiser les performances énergétiques des bâtiments, à réduire les consommations d’énergie et à améliorer le confort thermique des occupants.',
+      'Nos prestations comprennent l’analyse des caractéristiques thermiques des bâtiments, l’évaluation des besoins énergétiques et la conception de solutions adaptées aux exigences de chaque projet, qu’il soit résidentiel, tertiaire ou industriel.',
+    ],
+    interventions: [
+      'Études d’isolation thermique des bâtiments.',
+      'Analyse des performances énergétiques de l’enveloppe du bâtiment.',
+      'Évaluation des déperditions thermiques et des besoins énergétiques.',
+      'Étude de l’isolation des murs, toitures, planchers et façades.',
+      'Conseil sur le choix des matériaux et systèmes d’isolation thermique.',
+      'Optimisation de l’efficacité énergétique des bâtiments.',
+      'Préconisations pour la réduction des consommations énergétiques.',
+      'Études d’amélioration du confort thermique été comme hiver.',
+      'Élaboration de rapports techniques et recommandations d’optimisation énergétique.',
     ],
     prestations: [
       { title: 'Études thermiques et énergétiques', description: 'Analyse du comportement thermique des bâtiments et évaluation de leurs performances énergétiques.' },
@@ -77,24 +88,33 @@ export const civilServices: CivilService[] = [
       { title: 'Performance énergétique des bâtiments', description: 'Recommandations techniques visant à réduire les consommations énergétiques et à améliorer la qualité environnementale des constructions.' },
     ],
     image: {
-      src: '/images_Isolation%20thermique/img1.jpg',
-      alt: 'Façade d’une maison avec une extension contemporaine et de grandes ouvertures vitrées',
+      src: '/images_Isolation%20thermique/newphto.png',
+      alt: 'Coupe d’une maison illustrant l’isolation thermique et les flux d’air chaud et froid',
       caption: 'Une enveloppe pensée pour le confort, en toute saison.',
     },
     commitment: {
-      title: 'Notre engagement',
+      title: 'Notre objectif',
       paragraphs: [
-        'Nous nous engageons à proposer des solutions énergétiques innovantes, performantes et durables, en tenant compte des caractéristiques architecturales, techniques et climatiques de chaque projet.',
-        'Notre démarche repose sur une conception responsable visant à optimiser la performance énergétique des bâtiments, réduire leur consommation, améliorer le confort thermique des occupants et préserver l’environnement.',
+        'Améliorer la performance énergétique des bâtiments, réduire durablement les coûts de consommation et garantir un confort thermique optimal tout en contribuant à la préservation de l’environnement.',
       ],
-      ambition: 'Concevoir des bâtiments durables, économes en énergie et agréables à vivre, en conciliant performance technique, efficacité énergétique et respect de l’environnement.',
     },
   },
   {
     id: 'acoustique', number: '03', navTitle: 'Acoustique', subtitle: 'Sérénité & bien-être', icon: 'sound',
-    title: 'Étude acoustique et isolation phonique',
+    title: 'Isolation phonique et acoustique',
     introduction: [
-      'Nous étudions la transmission des bruits aériens et des bruits d’impact entre les espaces du bâtiment. Cette analyse permet de proposer une isolation phonique adaptée aux murs, aux sols et aux plafonds, ainsi que des solutions de correction acoustique pour améliorer le confort sonore.',
+      'Nous réalisons des études techniques en isolation phonique et acoustique visant à améliorer le confort sonore des bâtiments et à garantir une maîtrise optimale des nuisances sonores.',
+      'Nos prestations comprennent l’analyse des performances acoustiques, l’évaluation des sources de bruit et la conception de solutions adaptées aux exigences de chaque projet, qu’il soit résidentiel, tertiaire ou industriel.',
+    ],
+    interventions: [
+      'Études d’isolation acoustique des bâtiments.',
+      'Analyse et réduction des nuisances sonores.',
+      'Étude de l’isolation phonique des murs, planchers, plafonds et cloisons.',
+      'Dimensionnement des solutions de correction acoustique.',
+      'Études acoustiques des locaux techniques et des espaces industriels.',
+      'Préconisation des matériaux et systèmes d’isolation adaptés.',
+      'Vérification de la conformité aux exigences acoustiques et réglementaires.',
+      'Élaboration des rapports techniques et des prescriptions d’exécution.',
     ],
     prestations: [
       { title: 'Études acoustiques', description: 'Analyse et évaluation des performances acoustiques des bâtiments et identification des sources de nuisances sonores.' },
@@ -105,14 +125,14 @@ export const civilServices: CivilService[] = [
       { title: 'Conformité technique', description: 'Recommandations visant à répondre aux exigences acoustiques et aux bonnes pratiques de construction.' },
     ],
     image: {
-      src: '/images_Isolation%20phonique%20et%20acoustique/img1.jpg',
-      alt: 'Panneaux absorbants et isolation d’une cloison pour le traitement acoustique d’une pièce',
+      src: '/images_Isolation%20phonique%20et%20acoustique/newimage.png',
+      alt: 'Façade de bâtiment avec isolation visible autour des fenêtres',
       caption: 'Des solutions pour un environnement sonore maîtrisé.',
     },
     commitment: {
       title: 'Notre objectif',
       paragraphs: [
-        'Améliorer la qualité de vie et le confort des occupants grâce à des solutions acoustiques performantes, durables et adaptées aux spécificités climatiques, architecturales et constructives des projets au Maroc.',
+        'Garantir un environnement sonore confortable, maîtrisé et adapté à la destination de chaque espace.',
       ],
     },
   },

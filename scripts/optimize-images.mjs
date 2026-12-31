@@ -30,7 +30,9 @@ const sources = [
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(number => [`experience-eclairage-${number}`, `/image_project3/${number}.jpeg`, [480, 960], 'diagram']),
   ...[1, 2, 3, 4, 5, 6].map(number => [`structure-${number}`, `/images_Statique/img${number}.${number === 6 ? 'jpg' : 'png'}`, [480, 960], number === 6 ? 'photo' : 'plan']),
   ['thermique', '/images_Isolation thermique/img1.jpg', [390], 'photo'],
+  ['thermique-nouveau', '/images_Isolation thermique/newphto.png', [480], 'photo'],
   ['acoustique', '/images_Isolation phonique et acoustique/img1.jpg', [390], 'photo'],
+  ['acoustique-nouveau', '/images_Isolation phonique et acoustique/newimage.png', [], 'photo'],
 ]
 const images = {}
 const report = []

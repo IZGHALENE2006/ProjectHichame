@@ -47,7 +47,7 @@ function ServiceSection({ service, active }: { service: CivilService; active: bo
           </div>
         )}
 
-        {service.interventions && (
+        {service.id === 'structures' && service.interventions && (
           <div data-civil-reveal className="civil-interventions">
             <div className="civil-interventions__heading">
               <h3 id={`${service.id}-interventions-title`}>Nos domaines d’intervention</h3>
@@ -67,13 +67,13 @@ function ServiceSection({ service, active }: { service: CivilService; active: bo
         <div className={`grid items-start gap-8 lg:gap-14 ${service.image ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]' : ''}`}>
           {service.image && (
             <div data-civil-reveal className="min-w-0 lg:sticky lg:top-[216px] [@media(max-height:800px)]:!static">
-              <figure className="m-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_8px_32px_rgba(16,40,70,0.04)]">
+              <figure className={`m-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_8px_32px_rgba(16,40,70,0.04)] ${service.id === 'acoustique' ? 'max-w-[480px]' : ''}`}>
                 <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-4 text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
                   <span className="size-1.5 rounded-full bg-[#10518c]" />
                   {service.subtitle}
                 </div>
-                <div className={`flex items-center justify-center overflow-hidden bg-[#edf0f4] ${service.id === 'thermique' ? 'h-[380px] sm:h-[460px]' : 'aspect-[3/2]'}`}>
-                  <OptimizedImage src={service.image.src} alt={service.image.alt} sizes="(min-width: 1024px) 50vw, calc(100vw - 40px)" loading="lazy" className="h-full w-full object-contain" />
+                <div className={`flex items-center justify-center overflow-hidden bg-[#edf0f4] ${service.id === 'thermique' ? 'aspect-[791/659]' : 'aspect-[351/439]'}`}>
+                  <OptimizedImage src={service.image.src} alt={service.image.alt} sizes={service.id === 'thermique' ? '(min-width: 1336px) 564px, (min-width: 1024px) calc(48vw - 72px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)' : '(min-width: 640px) 480px, calc(100vw - 40px)'} loading={active ? 'eager' : 'lazy'} className="h-full w-full object-contain" />
                 </div>
                 <figcaption className="flex items-center gap-4 border-t border-slate-100 p-5">
                   <span className={symbolClass}><ServiceIcon name={service.icon} /></span>
@@ -85,9 +85,19 @@ function ServiceSection({ service, active }: { service: CivilService; active: bo
               </figure>
             </div>
           )}
-
-
-
+          {service.id !== 'structures' && service.interventions && (
+            <div data-civil-reveal className="civil-prestations-list">
+              <h3 id={`${service.id}-prestations-title`}>Ce que couvre cette prestation</h3>
+              <ul aria-labelledby={`${service.id}-prestations-title`}>
+                {service.interventions.map((intervention) => (
+                  <li key={intervention}>
+                    <ServiceIcon name="check" />
+                    <span>{intervention}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         <aside data-civil-reveal aria-label={`${service.commitment.title} : ${service.navTitle}`} className="mt-10 grid gap-5 rounded-xl border border-[#dce7f3] bg-[#eef4fb] p-6 sm:mt-12 sm:p-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,2fr)] lg:gap-10">

@@ -172,11 +172,23 @@ export const optimizedImages: Record<string, OptimizedImageSource> = {
     "width": 390,
     "height": 488
   },
+  "/images_Isolation thermique/newphto.png": {
+    "src": "/optimized/thermique-nouveau-791.webp",
+    "srcSet": "/optimized/thermique-nouveau-480.webp 480w, /optimized/thermique-nouveau-791.webp 791w",
+    "width": 791,
+    "height": 659
+  },
   "/images_Isolation phonique et acoustique/img1.jpg": {
     "src": "/optimized/acoustique-390.webp",
     "srcSet": "/optimized/acoustique-390.webp 390w",
     "width": 390,
     "height": 260
+  },
+  "/images_Isolation phonique et acoustique/newimage.png": {
+    "src": "/optimized/acoustique-nouveau-351.webp",
+    "srcSet": "/optimized/acoustique-nouveau-351.webp 351w",
+    "width": 351,
+    "height": 439
   },
   "/images_Statique/img7.gif": {
     "src": "/images_Statique/img7.gif",
