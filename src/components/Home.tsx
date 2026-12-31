@@ -182,7 +182,7 @@ function Home() {
             <span className="home-hero__accent-mask"><span className="home-hero__accent"><HighlightWords text="de vos projets" /></span></span>
           </h1>
           <div className="home-hero__description text-pretty">
-            <p><HighlightWords text="Spécialisés dans l’ingénierie du bâtiment et des infrastructures. Nous intervenons dans les domaines du génie civil, des études structurelles et du génie électrique, en assurant la conception, le dimensionnement et l’optimisation des solutions techniques." /></p>
+            <p><HighlightWords text="Notre BET est spécialisé dans l’ingénierie du bâtiment et des infrastructures. Nous intervenons dans les domaines du génie civil, des études structurelles et du génie électrique, en assurant la conception, le dimensionnement et l’optimisation des solutions techniques." /></p>
             <p><HighlightWords text="Nous mettons notre savoir-faire et notre rigueur au service de projets exigeant qualité, fiabilité, performance et maîtrise technique, partout au Maroc." /></p>
           </div>
           <div className="home-hero__actions">
