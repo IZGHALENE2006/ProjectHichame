@@ -1,7 +1,10 @@
 ﻿import { Link } from 'react-router-dom'
 import ServiceIcon from './ServiceIcon'
+import { useEffect, useRef } from 'react'
+import { useLocation } from 'react-router-dom'
 import OptimizedImage from './OptimizedImage'
 import './Services.css'
+import './ElectricalViews.css'
 
 const courantFort = [
   'Études de conception et dimensionnement des installations électriques.',
@@ -49,6 +52,20 @@ function StudyList({ items }: { items: string[] }) {
 }
 
 function ServiceElectrique() {
+  const { hash, state } = useLocation()
+  const activeService = hash === '#courant-faible' || (hash !== '#courant-fort' && state?.electricalService === 'courant-faible')
+    ? 'courant-faible'
+    : 'courant-fort'
+  const previousService = useRef(activeService)
+
+  useEffect(() => {
+    if (previousService.current === activeService) return
+    previousService.current = activeService
+    if (hash === '#courant-fort' || hash === '#courant-faible') {
+      document.getElementById(activeService === 'courant-fort' ? 'cfo-title' : 'cfa-title')?.focus({ preventScroll: true })
+    }
+  }, [activeService, hash])
+
   return (
     <div className="electrical-page">
       <header className="electrical-hero">
@@ -68,18 +85,22 @@ function ServiceElectrique() {
 
       <nav className="electrical-navigation" aria-label="Sections du service électrique">
         <div className="services-container electrical-navigation__links">
-          <a href="#courant-fort">Courant fort <span>CFO</span></a>
-          <a href="#courant-faible">Courant faible <span>CFA</span></a>
-          <a href="#approche">Notre approche</a>
-          <a href="#demarche">Notre démarche</a>
-          <a href="#engagement">Notre engagement</a>
+          <div className="electrical-view-options" role="group" aria-label="Domaines du génie électrique">
+            <Link to="/services/electrique#courant-fort" aria-current={activeService === 'courant-fort' ? 'location' : undefined}>Courant fort <span>CFO</span></Link>
+            <Link to="/services/electrique#courant-faible" aria-current={activeService === 'courant-faible' ? 'location' : undefined}>Courant faible <span>CFA</span></Link>
+          </div>
+          <div className="electrical-view-details">
+            <Link to="/services/electrique#approche" state={{ electricalService: activeService }}>Notre approche</Link>
+            <Link to="/services/electrique#demarche" state={{ electricalService: activeService }}>Notre démarche</Link>
+            <Link to="/services/electrique#engagement" state={{ electricalService: activeService }}>Notre engagement</Link>
+          </div>
         </div>
       </nav>
 
       <div className="services-container electrical-studies">
-        <section id="courant-fort" className="electrical-study" aria-labelledby="cfo-title">
+        <section id="courant-fort" className="electrical-study" aria-labelledby="cfo-title" hidden={activeService !== 'courant-fort'}>
           <figure className="electrical-study__visual">
-            <OptimizedImage src="/CourantFort.webp" alt="Étude de courant fort : tableau électrique, schéma unifilaire, distribution et calcul d’éclairage" width="1536" height="1024" sizes="(min-width: 1336px) 605px, (min-width: 1024px) 50vw, calc(100vw - 40px)" />
+            <OptimizedImage src="/CourantFort.webp" alt="Étude de courant fort : tableau électrique, schéma unifilaire, distribution et calcul d’éclairage" width="1536" height="1024" sizes="(min-width: 1336px) 605px, (min-width: 1024px) 50vw, calc(100vw - 40px)" loading={activeService === 'courant-fort' ? 'eager' : 'lazy'} />
             <figcaption>
               <div><strong>Puissance & distribution</strong><span>Des installations pensées dans leur ensemble.</span></div>
               <span className="electrical-study__code">CFO</span>
@@ -87,7 +108,7 @@ function ServiceElectrique() {
           </figure>
           <div className="electrical-study__content">
             <p className="services-eyebrow">01 / Puissance et distribution</p>
-            <h2 id="cfo-title">Études en génie électrique – Courants forts <span>(CFO)</span></h2>
+            <h2 id="cfo-title" tabIndex={-1}>Études en génie électrique – Courants forts <span>(CFO)</span></h2>
             <p className="electrical-study__description">
               Nous assurons la conception et le dimensionnement des installations électriques
               en courants forts (CFO), en proposant des solutions techniques adaptées aux exigences
@@ -105,9 +126,9 @@ function ServiceElectrique() {
           </div>
         </section>
 
-        <section id="courant-faible" className="electrical-study electrical-study--reverse" aria-labelledby="cfa-title">
+        <section id="courant-faible" className="electrical-study electrical-study--reverse" aria-labelledby="cfa-title" hidden={activeService !== 'courant-faible'}>
           <figure className="electrical-study__visual">
-            <OptimizedImage src="/Courant%20Faible%20.webp" alt="Étude de courant faible : réseaux informatiques, communication, vidéosurveillance, contrôle d’accès et sécurité incendie" width="1536" height="1024" sizes="(min-width: 1336px) 605px, (min-width: 1024px) 50vw, calc(100vw - 40px)" loading="lazy" />
+            <OptimizedImage src="/Courant%20Faible%20.webp" alt="Étude de courant faible : réseaux informatiques, communication, vidéosurveillance, contrôle d’accès et sécurité incendie" width="1536" height="1024" sizes="(min-width: 1336px) 605px, (min-width: 1024px) 50vw, calc(100vw - 40px)" loading={activeService === 'courant-faible' ? 'eager' : 'lazy'} />
             <figcaption>
               <span className="service-symbol"><ServiceIcon name="network" /></span>
               <div><strong>Communication & sécurité</strong><span>Des réseaux connectés aux besoins du bâtiment.</span></div>
@@ -116,7 +137,7 @@ function ServiceElectrique() {
           </figure>
           <div className="electrical-study__content">
             <p className="services-eyebrow">02 / Communication et sécurité</p>
-            <h2 id="cfa-title">Courant faible <span>(CFA)</span></h2>
+            <h2 id="cfa-title" tabIndex={-1}>Courant faible <span>(CFA)</span></h2>
             <p className="electrical-study__description">
               Nous concevons les réseaux de communication et les systèmes de sécurité
               et de gestion technique selon les besoins du bâtiment.
@@ -125,6 +146,18 @@ function ServiceElectrique() {
           </div>
         </section>
       </div>
+
+      <nav className="electrical-view-pager" aria-label="Découvrir l’autre domaine électrique">
+        <div className="services-container electrical-view-pager__inner">
+          <Link to={`/services/electrique#${activeService === 'courant-fort' ? 'courant-faible' : 'courant-fort'}`}>
+            <span>
+              <small>Découvrez également</small>
+              <strong>{activeService === 'courant-fort' ? 'Courant faible (CFA)' : 'Courant fort (CFO)'}</strong>
+            </span>
+            <ServiceIcon name="arrow-right" />
+          </Link>
+        </div>
+      </nav>
 
       <section id="approche" className="electrical-approach" aria-labelledby="approach-title">
         <div className="services-container electrical-approach__inner">

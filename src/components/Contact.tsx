@@ -196,7 +196,7 @@ function Contact() {
                 {notice && (
                   <div ref={feedback} role="status" tabIndex={-1} className="mt-5 rounded-lg border border-[#cbdff1] bg-[#f0f6fc] p-4 text-sm leading-6 text-[#163e64] outline-none focus-visible:ring-2 focus-visible:ring-[#10518c]">
                     <p>{notice}</p>
-                    {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold underline underline-offset-4 [--icon-size:16px]">Ouvrir la conversation <ServiceIcon name="arrow-right" /></a>}
+                    {whatsappUrl && <button type="button" onClick={() => window.open(whatsappUrl, '_blank', 'noopener,noreferrer')} className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm font-semibold underline underline-offset-4 [--icon-size:16px]">Ouvrir la conversation <ServiceIcon name="arrow-right" /></button>}
                   </div>
                 )}
 

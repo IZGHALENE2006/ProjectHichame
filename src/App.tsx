@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import Navbar from './components/Navbar'
@@ -6,11 +6,40 @@ import Footer from './components/Footer'
 import Home from './components/Home'
 import './App.css'
 import StructuredData from './components/StructuredData'
+import AnalyticsConsent from './components/AnalyticsConsent'
 import { ERROR_ROBOTS_ID, resolvePageSeo } from './data/siteSeo'
+import { getStoredConsent, isAnalyticsAvailable, saveConsent, updateAnalytics } from './lib/analytics'
+import type { AnalyticsConsent as ConsentChoice } from './lib/analytics'
 import { NousServices, ServiceElectrique, ServiceCivil, Recrutement, Contact, NousExp, NotFound } from './routes/lazyPages'
 
 function App() {
   const { pathname, hash, key } = useLocation()
+  const analyticsAvailable = isAnalyticsAvailable()
+  const [analyticsConsent, setAnalyticsConsent] = useState<ConsentChoice>(() => analyticsAvailable ? getStoredConsent() : null)
+  const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false)
+
+  useEffect(() => {
+    updateAnalytics(analyticsConsent, pathname)
+  }, [analyticsConsent, pathname])
+
+  useEffect(() => {
+    if (!analyticsAvailable) return
+    const syncConsent = (event: StorageEvent) => {
+      if (event.key !== 'ha-analytics-consent' && event.key !== null) return
+      const choice = getStoredConsent()
+      updateAnalytics(choice, pathname)
+      setAnalyticsConsent(choice)
+    }
+    window.addEventListener('storage', syncConsent)
+    return () => window.removeEventListener('storage', syncConsent)
+  }, [analyticsAvailable, pathname])
+
+  function chooseConsent(choice: Exclude<ConsentChoice, null>) {
+    saveConsent(choice)
+    updateAnalytics(choice, pathname)
+    setAnalyticsConsent(choice)
+    setCookieSettingsOpen(false)
+  }
 
   useEffect(() => {
     const { page, canonical: canonicalUrl, isKnownPage } = resolvePageSeo(pathname)
@@ -99,7 +128,8 @@ function App() {
           </div>
         </Suspense>
       </main>
-      <Footer />
+      <Footer onCookieSettings={analyticsAvailable ? () => setCookieSettingsOpen(true) : undefined} />
+      {analyticsAvailable && <AnalyticsConsent consent={analyticsConsent} open={cookieSettingsOpen} onAccept={() => chooseConsent('accepted')} onReject={() => chooseConsent('rejected')} onClose={() => setCookieSettingsOpen(false)} />}
     </>
   )
 }

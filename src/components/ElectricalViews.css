@@ -1,0 +1,106 @@
+.electrical-page .electrical-study[hidden] {
+  display: none;
+}
+
+.electrical-page .electrical-study + .electrical-study {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.electrical-view-options,
+.electrical-view-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.electrical-page .electrical-view-options a {
+  justify-content: center;
+  padding: 8px 14px;
+  border: 1px solid #dce5ef;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.electrical-page .electrical-view-options a[aria-current='location'] {
+  border-color: #bfd6ec;
+  color: #10518c;
+  font-weight: 700;
+  background: #eaf3fc;
+}
+
+.electrical-view-pager {
+  padding: 0 0 36px;
+}
+
+.electrical-view-pager__inner {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.electrical-view-pager a {
+  display: inline-flex;
+  min-height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 14px 20px;
+  border: 1px solid #b9cee1;
+  border-radius: 4px;
+  color: #10518c;
+  background: #f7fafd;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.electrical-view-pager a:hover {
+  border-color: #10518c;
+  background: #edf4fb;
+}
+
+.electrical-view-pager a:focus-visible {
+  outline: 2px solid #10518c;
+  outline-offset: 3px;
+}
+
+.electrical-view-pager small,
+.electrical-view-pager strong {
+  display: block;
+}
+
+.electrical-view-pager small {
+  margin-bottom: 3px;
+  color: #526477;
+  font-size: 12px;
+}
+
+.electrical-view-pager strong {
+  font-size: 16px;
+}
+
+@media (max-width: 639px) {
+  .electrical-view-options {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .electrical-page .electrical-view-options a {
+    min-width: 0;
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+
+  .electrical-view-pager a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .electrical-view-pager a {
+    transition: none;
+  }
+}

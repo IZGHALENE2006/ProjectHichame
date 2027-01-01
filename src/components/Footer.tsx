@@ -31,7 +31,7 @@ const contactIconClass = 'mt-1 shrink-0 [--icon-size:20px]'
 
 const currentYear = new Date().getFullYear()
 
-function Footer() {
+function Footer({ onCookieSettings }: { onCookieSettings?: () => void }) {
   function scrollToTop() {
     document.querySelector<HTMLAnchorElement>('.navbar__brand')?.focus({ preventScroll: true })
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
@@ -108,10 +108,13 @@ function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-3 border-t border-white/10 py-5 sm:flex-row sm:items-center sm:gap-6">
           <p className="text-xs leading-6 text-[#9eafbd]">© {currentYear} H&A Ingénieure. Tous droits réservés.</p>
-          <button type="button" onClick={scrollToTop} className={`inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-sm text-sm text-[#c0ccd6] transition-colors hover:text-white focus-visible:outline-2 motion-reduce:transition-none ${focusClass}`}>
-            Retour en haut
-            <span className="flex size-9 items-center justify-center rounded-md border border-white/15 bg-white/5 [--icon-size:16px]"><ServiceIcon name="arrow-up" /></span>
-          </button>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+            {onCookieSettings && <button type="button" onClick={onCookieSettings} className={`min-h-11 cursor-pointer rounded-sm text-sm text-[#c0ccd6] underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-2 motion-reduce:transition-none ${focusClass}`}>Gérer les cookies</button>}
+            <button type="button" onClick={scrollToTop} className={`inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-sm text-sm text-[#c0ccd6] transition-colors hover:text-white focus-visible:outline-2 motion-reduce:transition-none ${focusClass}`}>
+              Retour en haut
+              <span className="flex size-9 items-center justify-center rounded-md border border-white/15 bg-white/5 [--icon-size:16px]"><ServiceIcon name="arrow-up" /></span>
+            </button>
+          </div>
         </div>
       </div>
     </footer>
